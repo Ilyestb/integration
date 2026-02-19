@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.CardOffreController"
+            prefWidth="1280" prefHeight="800"
+            style="-fx-background-color: #f7f4ef;">
+
+    <!-- ══ TOP NAVBAR ══════════════════════════════════════════ -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="0"
+              style="-fx-background-color: #1a1a2e; -fx-padding: 0 48;">
+
+            <!-- Logo -->
+            <Label text="✦ TravelSphere"
+                   style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #e8d5b7;
+                          -fx-font-family: 'Georgia'; -fx-padding: 18 0;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Nav links -->
+            <HBox spacing="32" alignment="CENTER"
+                  style="-fx-padding: 0 32 0 0;">
+                <Button text="⊞  Dashboard" maxWidth="Infinity" alignment="CENTER_LEFT"
+                        onAction="#handleGoDashboard"
+                        style="-fx-background-color: #c9a96e22; -fx-text-fill: #c9a96e; -fx-font-size: 13px;
+               -fx-padding: 10 16; -fx-background-radius: 8; -fx-border-color: #c9a96e44;
+               -fx-border-radius: 8; -fx-cursor: hand;"/>
+
+                <Button text="Offres"
+                        style="-fx-background-color: transparent; -fx-text-fill: #c9a96e;
+                               -fx-font-size: 13px; -fx-cursor: hand; -fx-padding: 18 0;
+                               -fx-border-color: transparent transparent #c9a96e transparent;
+                               -fx-border-width: 0 0 2 0;"/>
+                <Button text="Événements" onAction="#handleGoEvents"
+                        style="-fx-background-color: transparent; -fx-text-fill: #8890aa;
+                               -fx-font-size: 13px; -fx-cursor: hand; -fx-padding: 18 0;"/>
+            </HBox>
+
+            <!-- Search -->
+            <HBox alignment="CENTER" spacing="8"
+                  style="-fx-background-color: #252838; -fx-background-radius: 24;
+                         -fx-padding: 8 16; -fx-cursor: text;">
+                <Label text="🔍" style="-fx-font-size: 12px;"/>
+                <TextField fx:id="searchField" promptText="Rechercher une offre..."
+                           style="-fx-background-color: transparent; -fx-text-fill: #d0d4e8;
+                                  -fx-font-size: 12px; -fx-pref-width: 180; -fx-border-color: transparent;
+                                  -fx-prompt-text-fill: #5a5f73;"/>
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- ══ MAIN ════════════════════════════════════════════════ -->
+    <center>
+        <VBox spacing="0" style="-fx-background-color: #f7f4ef;">
+
+            <!-- Hero band -->
+            <HBox alignment="CENTER_LEFT" spacing="0"
+                  style="-fx-background-color: #1a1a2e; -fx-padding: 40 48 48 48;">
+                <VBox spacing="10">
+                    <Label text="Nos Offres de Voyage"
+                           style="-fx-font-size: 32px; -fx-font-weight: 700; -fx-text-fill: #f0ebe0;
+                                  -fx-font-family: 'Georgia';"/>
+                    <Label text="Découvrez nos destinations soigneusement sélectionnées"
+                           style="-fx-font-size: 14px; -fx-text-fill: #8890aa;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Filtres rapides -->
+                <HBox spacing="10" alignment="CENTER">
+                    <ComboBox fx:id="filterType" promptText="Type"
+                              style="-fx-background-color: #252838; -fx-font-size: 12px;
+                                     -fx-border-color: #3d4055; -fx-border-radius: 20;
+                                     -fx-background-radius: 20; -fx-text-fill: #d0d4e8;"/>
+                    <ComboBox fx:id="filterStatut" promptText="Statut"
+                              style="-fx-background-color: #252838; -fx-font-size: 12px;
+                                     -fx-border-color: #3d4055; -fx-border-radius: 20;
+                                     -fx-background-radius: 20; -fx-text-fill: #d0d4e8;"/>
+                    <Button text="Filtrer" onAction="#handleFilter"
+                            style="-fx-background-color: #c9a96e; -fx-text-fill: #1a1a2e;
+                                   -fx-font-size: 12px; -fx-font-weight: 700; -fx-padding: 8 20;
+                                   -fx-background-radius: 20; -fx-cursor: hand;"/>
+                </HBox>
+            </HBox>
+
+            <!-- Count bar -->
+            <HBox alignment="CENTER_LEFT" spacing="8"
+                  style="-fx-padding: 16 48; -fx-background-color: #f0ece5;
+                         -fx-border-color: #e0d8cc; -fx-border-width: 0 0 1 0;">
+                <Label fx:id="countLabel" text="— offres disponibles"
+                       style="-fx-font-size: 12px; -fx-text-fill: #8a7d6b; -fx-font-family: 'Courier New';"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Trier par :"
+                       style="-fx-font-size: 12px; -fx-text-fill: #8a7d6b;"/>
+                <ComboBox fx:id="sortField" promptText="Prix ↑"
+                          style="-fx-background-color: transparent; -fx-font-size: 12px;
+                                 -fx-border-color: #c9b99a; -fx-border-radius: 6; -fx-background-radius: 6;"/>
+            </HBox>
+
+            <!-- ══ CARDS GRID ══════════════════════════════════ -->
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                        style="-fx-background-color: #f7f4ef; -fx-background: #f7f4ef;
+                               -fx-border-color: transparent;">
+                <!-- FlowPane génère la grille de cards dynamiquement -->
+                <FlowPane fx:id="cardsContainer"
+                          hgap="24" vgap="24"
+                          style="-fx-padding: 32 48; -fx-background-color: #f7f4ef;"
+                          prefWrapLength="1100">
+
+                    <!-- ── CARD TEMPLATE (répété par le controller) ── -->
+                    <!-- Exemple statique visible en SceneBuilder -->
+                    <VBox prefWidth="340" spacing="0"
+                          style="-fx-background-color: white; -fx-background-radius: 16;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 20, 0, 0, 4);
+                                 -fx-cursor: hand;">
+
+                        <!-- Image placeholder -->
+                        <StackPane prefHeight="200" style="-fx-background-color: #2a2d3a; -fx-background-radius: 16 16 0 0;">
+                            <Label text="🏖" style="-fx-font-size: 52px;"/>
+                            <!-- Badge type -->
+                            <Label text="voyage"
+                                   style="-fx-background-color: rgba(201,169,110,0.92); -fx-text-fill: #1a1a2e;
+                                          -fx-font-size: 10px; -fx-font-weight: 700; -fx-padding: 4 12;
+                                          -fx-background-radius: 20;"
+                                   StackPane.alignment="TOP_LEFT"
+                                   translateX="14" translateY="14"/>
+                            <!-- Badge statut -->
+                            <Label text="● active"
+                                   style="-fx-background-color: rgba(76,175,125,0.9); -fx-text-fill: white;
+                                          -fx-font-size: 10px; -fx-padding: 4 10; -fx-background-radius: 20;"
+                                   StackPane.alignment="TOP_RIGHT"
+                                   translateX="-14" translateY="14"/>
+                        </StackPane>
+
+                        <!-- Content -->
+                        <VBox spacing="10" style="-fx-padding: 20 22 22 22;">
+                            <Label text="Pack Djerba All Inclusive"
+                                   style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #1a1a2e;
+                                          -fx-font-family: 'Georgia'; -fx-wrap-text: true;"/>
+                            <Label text="Profitez d'un séjour tout compris dans les plus beaux hôtels de Djerba avec accès plage et piscine."
+                                   style="-fx-font-size: 12px; -fx-text-fill: #7a7065; -fx-wrap-text: true;
+                                          -fx-line-spacing: 2;"/>
+
+                            <!-- Infos ligne -->
+                            <HBox spacing="16" style="-fx-padding: 8 0 0 0;">
+                                <VBox spacing="2">
+                                    <Label text="DÉBUT" style="-fx-font-size: 9px; -fx-text-fill: #b0a090; -fx-font-family: 'Courier New';"/>
+                                    <Label text="2026-06-01" style="-fx-font-size: 11px; -fx-text-fill: #4a4035;"/>
+                                </VBox>
+                                <VBox spacing="2">
+                                    <Label text="FIN" style="-fx-font-size: 9px; -fx-text-fill: #b0a090; -fx-font-family: 'Courier New';"/>
+                                    <Label text="2026-06-08" style="-fx-font-size: 11px; -fx-text-fill: #4a4035;"/>
+                                </VBox>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <VBox spacing="2" alignment="CENTER_RIGHT">
+                                    <Label text="PLACES" style="-fx-font-size: 9px; -fx-text-fill: #b0a090; -fx-font-family: 'Courier New';"/>
+                                    <Label text="10 restantes" style="-fx-font-size: 11px; -fx-text-fill: #c9622a;"/>
+                                </VBox>
+                            </HBox>
+
+                            <Separator style="-fx-background-color: #f0ece5;"/>
+
+                            <!-- Prix + bouton -->
+                            <HBox alignment="CENTER_LEFT">
+                                <VBox spacing="2">
+                                    <Label text="À PARTIR DE" style="-fx-font-size: 9px; -fx-text-fill: #b0a090; -fx-font-family: 'Courier New';"/>
+                                    <Label text="850 TND"
+                                           style="-fx-font-size: 22px; -fx-font-weight: 700; -fx-text-fill: #c9622a;
+                                                  -fx-font-family: 'Georgia';"/>
+                                </VBox>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="Réserver →"
+                                        style="-fx-background-color: #1a1a2e; -fx-text-fill: #e8d5b7;
+                                               -fx-font-size: 12px; -fx-font-weight: 700; -fx-padding: 10 20;
+                                               -fx-background-radius: 10; -fx-cursor: hand;"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                    <!-- ── FIN CARD TEMPLATE ── -->
+
+                </FlowPane>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

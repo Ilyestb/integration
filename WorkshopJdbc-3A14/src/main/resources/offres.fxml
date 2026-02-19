@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.OffreListController"
+      spacing="10" alignment="TOP_CENTER">
+
+    <!-- Inclure la barre de navigation -->
+    <fx:include source="navbar.fxml"/>
+
+    <!-- Liste des offres -->
+    <ScrollPane fitToWidth="true">
+        <VBox fx:id="offersContainer" spacing="15">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+        </VBox>
+    </ScrollPane>
+</VBox>

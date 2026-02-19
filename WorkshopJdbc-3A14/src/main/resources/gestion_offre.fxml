@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.GestionOffreController"
+      spacing="10" alignment="TOP_CENTER">
+
+    <!-- Barre de navigation -->
+    <fx:include source="navbar.fxml"/>
+
+    <Label text="Gestion des Offres" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <TextField fx:id="titreField" promptText="Titre"/>
+    <TextField fx:id="descriptionField" promptText="Description"/>
+    <TextField fx:id="typeField" promptText="Type"/>
+    <TextField fx:id="prixField" promptText="Prix"/>
+    <TextField fx:id="placesField" promptText="Places Disponibles"/>
+    <TextField fx:id="imageField" promptText="Nom de l'image"/>
+    <DatePicker fx:id="dateDebutPicker"/>
+    <DatePicker fx:id="dateFinPicker"/>
+    <TextField fx:id="statutField" promptText="Statut"/>
+
+    <HBox spacing="10">
+        <Button text="Ajouter" onAction="#ajouterOffre"/>
+        <Button text="Modifier" onAction="#modifierOffre"/>
+        <Button text="Supprimer" onAction="#supprimerOffre"/>
+    </HBox>
+
+    <TableView fx:id="offreTable" prefHeight="300">
+        <columns>
+            <TableColumn fx:id="colId" text="ID"/>
+            <TableColumn fx:id="colTitre" text="Titre"/>
+            <TableColumn fx:id="colDescription" text="Description"/>
+            <TableColumn fx:id="colType" text="Type"/>
+            <TableColumn fx:id="colPrix" text="Prix"/>
+            <TableColumn fx:id="colPlaces" text="Places"/>
+            <TableColumn fx:id="colDateDebut" text="Date Début"/>
+            <TableColumn fx:id="colDateFin" text="Date Fin"/>
+            <TableColumn fx:id="colStatut" text="Statut"/>
+            <TableColumn fx:id="colImage" text="Image"/>
+        </columns>
+    </TableView>
+
+</VBox>
