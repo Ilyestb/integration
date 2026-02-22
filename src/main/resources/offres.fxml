@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.OffreListController"
+            prefWidth="1350" prefHeight="800"
+            style="-fx-background-color:#f4f6fb;">
+
+    <!-- ══════════════════════════════════════════════════════
+         SIDEBAR GAUCHE
+    ══════════════════════════════════════════════════════ -->
+    <left>
+
+        <VBox prefWidth="200" spacing="0"
+              style="-fx-background-color:#1e2a3a;">
+            <padding><Insets top="24" bottom="20"/></padding>
+
+            <Label text="TravelEase"
+                   style="-fx-font-size:20px; -fx-font-family:'Georgia'; -fx-text-fill:#f5a623;
+                          -fx-font-weight:700; -fx-padding:0 0 20 0; -fx-alignment:center;"
+                   maxWidth="Infinity"/>
+
+            <Button text="🏠  Dashboard" maxWidth="Infinity" alignment="CENTER_LEFT"
+                    onAction="#handleDashboard"
+                    style="-fx-background-color:transparent; -fx-text-fill:#cfd8dc;
+                           -fx-font-size:13px; -fx-padding:11 18; -fx-cursor:hand;"/>
+
+            <Button text="🧗  Offres" maxWidth="Infinity" alignment="CENTER_LEFT"
+                    style="-fx-background-color:rgba(21,101,192,0.20); -fx-text-fill:white;
+                           -fx-font-size:13px; -fx-padding:11 18;
+                           -fx-border-left:3px solid #42a5f5;"/>
+
+            <Button text="📋  Réservations" maxWidth="Infinity" alignment="CENTER_LEFT"
+                    onAction="#handleReservations"
+                    style="-fx-background-color:transparent; -fx-text-fill:#cfd8dc;
+                           -fx-font-size:13px; -fx-padding:11 18; -fx-cursor:hand;"/>
+
+            <Button text="👤  Guides" maxWidth="Infinity" alignment="CENTER_LEFT"
+                    onAction="#handleGuides"
+                    style="-fx-background-color:transparent; -fx-text-fill:#cfd8dc;
+                           -fx-font-size:13px; -fx-padding:11 18; -fx-cursor:hand;"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="🚪  Déconnexion" maxWidth="Infinity" alignment="CENTER_LEFT"
+                    onAction="#handleDeconnexion"
+                    style="-fx-background-color:transparent; -fx-text-fill:#ef9a9a;
+                           -fx-font-size:13px; -fx-padding:11 18; -fx-cursor:hand;"/>
+        </VBox>
+    </left>
+
+    <!-- ══════════════════════════════════════════════════════
+         CONTENU PRINCIPAL
+    ══════════════════════════════════════════════════════ -->
+    <center>
+        <VBox spacing="0">
+
+            <!-- HEADER -->
+            <HBox alignment="CENTER_LEFT" prefHeight="80"
+                  style="-fx-background-color:white; -fx-border-color:#e0e4ea;
+                         -fx-border-width:0 0 1 0; -fx-padding:0 28;">
+
+                <VBox spacing="2">
+                    <Label text="Nos Offres"
+                           style="-fx-font-size:22px; -fx-font-weight:700;
+                                  -fx-text-fill:#1a2035; -fx-font-family:'Georgia';"/>
+
+                    <Label text="Découvrez nos destinations et profitez de nos réductions"
+                           style="-fx-font-size:12px; -fx-text-fill:#90a4ae;"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <TextField fx:id="searchField"
+                           promptText="🔍  Rechercher une offre…"
+                           prefWidth="220"
+                           style="-fx-font-size:13px; -fx-padding:9 14;
+                                  -fx-border-color:#dde1e7; -fx-border-radius:20;
+                                  -fx-background-radius:20;"/>
+            </HBox>
+
+            <!-- ═══════════════════════════════════════════════
+                 BARRE COUPON CLIENT
+            ═══════════════════════════════════════════════ -->
+            <HBox alignment="CENTER_LEFT" spacing="12" prefHeight="70"
+                  style="-fx-background-color:#e8f5e9;
+                         -fx-border-color:#a5d6a7; -fx-border-width:0 0 2 0;
+                         -fx-padding:0 28;">
+
+                <Label text="🏷  Vous avez un code coupon ?"
+                       style="-fx-font-size:13px; -fx-font-weight:700; -fx-text-fill:#1b5e20;"/>
+
+                <TextField fx:id="codeField"
+                           promptText="ex: PROMO10"
+                           prefWidth="160"
+                           style="-fx-font-size:14px; -fx-font-weight:700; -fx-text-fill:#1a2035;
+                                  -fx-padding:8 14; -fx-border-color:#66bb6a;
+                                  -fx-border-radius:8; -fx-background-radius:8;"/>
+
+                <Button text="Appliquer"
+                        onAction="#appliquerCoupon"
+                        style="-fx-background-color:#2e7d32; -fx-text-fill:white;
+                               -fx-font-size:13px; -fx-font-weight:700;
+                               -fx-padding:9 20; -fx-background-radius:8; -fx-cursor:hand;"/>
+
+                <Button text="✖ Annuler"
+                        onAction="#annulerCoupon"
+                        style="-fx-background-color:transparent; -fx-text-fill:#78909c;
+                               -fx-font-size:12px; -fx-padding:7 12;
+                               -fx-border-color:#b0bec5; -fx-border-radius:8; -fx-cursor:hand;"/>
+
+                <!-- Message résultat -->
+                <Label fx:id="couponMsg" visible="false" managed="false"
+                       style="-fx-font-size:13px; -fx-font-weight:700;"/>
+
+                <!-- Réduction affichée -->
+                <Label text="Réduction :" style="-fx-font-size:12px;"/>
+                <Label fx:id="reductionLabel"
+                       style="-fx-font-size:14px; -fx-font-weight:700; -fx-text-fill:#1b5e20;"/>
+
+                <!-- Prix final -->
+                <Label text="Prix final :" style="-fx-font-size:12px;"/>
+                <Label fx:id="prixFinalLabel"
+                       style="-fx-font-size:15px; -fx-font-weight:700; -fx-text-fill:#0d47a1;"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Badge coupon actif -->
+                <Label fx:id="couponBadge" visible="false" managed="false"
+                       style="-fx-font-size:12px; -fx-font-weight:700; -fx-text-fill:#2e7d32;"/>
+            </HBox>
+
+            <!-- GRILLE DES OFFRES -->
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                        style="-fx-background-color:transparent; -fx-border-color:transparent;">
+                <FlowPane fx:id="offersContainer"
+                          hgap="22" vgap="22"
+                          style="-fx-padding:24; -fx-background-color:transparent;"/>
+            </ScrollPane>
+
+        </VBox>
+    </center>
+
+</BorderPane>

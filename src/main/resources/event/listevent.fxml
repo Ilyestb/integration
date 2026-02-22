@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.EventListController"
+            prefWidth="1200" prefHeight="750"
+            style="-fx-background-color: #0f1117;">
+    <left>
+        <VBox prefWidth="240" spacing="0"
+              style="-fx-background-color: #16181f; -fx-border-color: #2a2d3a; -fx-border-width: 0 1 0 0;">
+            <VBox alignment="CENTER" style="-fx-padding: 32 20 24 20;">
+                <Label text="✦ TravelEase" style="-fx-font-size: 20px; -fx-font-weight: 700; -fx-text-fill: #e8d5b7; -fx-font-family: 'Georgia';"/>
+                <Label text="Administration" style="-fx-font-size: 11px; -fx-text-fill: #5a5f73; -fx-font-family: 'Courier New';"/>
+            </VBox>
+            <Separator style="-fx-background-color: #2a2d3a;"/>
+            <VBox spacing="4" style="-fx-padding: 16 12 0 12;">
+                <Label text="NAVIGATION" style="-fx-font-size: 10px; -fx-text-fill: #3d4055; -fx-font-family: 'Courier New'; -fx-padding: 8 8 4 8;"/>
+                <Button text="⊞  Dashboard" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#handleDashboard"
+                        style="-fx-background-color: transparent; -fx-text-fill: #8890aa; -fx-font-size: 13px; -fx-padding: 10 16; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                <Button text="🎫  Offres" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#handleOffres"
+                        style="-fx-background-color: transparent; -fx-text-fill: #8890aa; -fx-font-size: 13px; -fx-padding: 10 16; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                <Button text="📅  Événements" maxWidth="Infinity" alignment="CENTER_LEFT"
+                        style="-fx-background-color: #7b9ef022; -fx-text-fill: #7b9ef0; -fx-font-size: 13px; -fx-padding: 10 16; -fx-background-radius: 8; -fx-border-color: #7b9ef044; -fx-border-radius: 8; -fx-cursor: hand;"/>
+            </VBox>
+            <Region VBox.vgrow="ALWAYS"/>
+            <VBox style="-fx-padding: 16 12; -fx-border-color: #2a2d3a; -fx-border-width: 1 0 0 0;">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="A" style="-fx-background-color: #c9a96e; -fx-text-fill: #16181f; -fx-min-width: 32; -fx-min-height: 32; -fx-max-width: 32; -fx-max-height: 32; -fx-background-radius: 50; -fx-font-weight: 700; -fx-alignment: center;"/>
+                    <VBox>
+                        <Label text="Administrateur" style="-fx-font-size: 12px; -fx-text-fill: #d0d4e8;"/>
+                        <Label text="admin@travel.tn" style="-fx-font-size: 10px; -fx-text-fill: #5a5f73;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </VBox>
+    </left>
+    <center>
+        <VBox style="-fx-background-color: #0f1117;">
+            <HBox alignment="CENTER_LEFT" spacing="16" style="-fx-padding: 20 32; -fx-border-color: #2a2d3a; -fx-border-width: 0 0 1 0;">
+                <VBox>
+                    <Label text="Gestion des Événements" style="-fx-font-size: 22px; -fx-font-weight: 700; -fx-text-fill: #e8e8f0; -fx-font-family: 'Georgia';"/>
+                    <Label text="Consultez, ajoutez et gérez tous les événements" style="-fx-font-size: 12px; -fx-text-fill: #5a5f73;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Ajouter un événement" onAction="#handleAdd"
+                        style="-fx-background-color: #7b9ef0; -fx-text-fill: #16181f; -fx-font-size: 13px; -fx-font-weight: 700; -fx-padding: 10 20; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                <Button text="🗺  Voir la carte" onAction="#handleMap"
+                        style="-fx-background-color: #2a2d3a; -fx-text-fill: #8890aa;
+                   -fx-font-size: 13px; -fx-padding: 10 20;
+                   -fx-background-radius: 8; -fx-cursor: hand;"/>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-padding: 16 32;">
+                <TextField fx:id="searchField" promptText="🔍  Rechercher un événement..."
+                           style="-fx-background-color: #16181f; -fx-text-fill: #d0d4e8; -fx-font-size: 13px; -fx-padding: 10 16; -fx-background-radius: 8; -fx-border-color: #2a2d3a; -fx-border-radius: 8; -fx-pref-width: 300; -fx-prompt-text-fill: #3d4055;"/>
+                <ComboBox fx:id="filterStatut" promptText="Statut"
+                          style="-fx-background-color: #16181f; -fx-font-size: 13px; -fx-border-color: #2a2d3a; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                <Button text="Filtrer" onAction="#handleFilter"
+                        style="-fx-background-color: #2a2d3a; -fx-text-fill: #8890aa; -fx-font-size: 12px; -fx-padding: 10 16; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="countLabel" text="0 événements" style="-fx-font-size: 12px; -fx-text-fill: #5a5f73; -fx-font-family: 'Courier New';"/>
+            </HBox>
+            <VBox VBox.vgrow="ALWAYS" style="-fx-padding: 0 32 32 32;">
+                <TableView fx:id="eventTable" VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: #16181f; -fx-border-color: #2a2d3a; -fx-border-radius: 12; -fx-background-radius: 12; -fx-table-cell-border-color: #2a2d3a;">
+                    <columns>
+                        <TableColumn fx:id="colId"        text="ID"         prefWidth="55"/>
+                        <TableColumn fx:id="colTitre"     text="Titre"      prefWidth="180"/>
+                        <TableColumn fx:id="colLieu"      text="Lieu"       prefWidth="140"/>
+                        <TableColumn fx:id="colDateEvent" text="Date"       prefWidth="110"/>
+                        <TableColumn fx:id="colDateFin"   text="Date fin"   prefWidth="110"/>
+                        <TableColumn fx:id="colCapacite"  text="Capacité"   prefWidth="90"/>
+                        <TableColumn fx:id="colPrix"      text="Prix (TND)" prefWidth="110"/>
+                        <TableColumn fx:id="colStatut"    text="Statut"     prefWidth="100"/>
+                        <TableColumn fx:id="colActions"   text="Actions"    prefWidth="160"/>
+                    </columns>
+                    <placeholder>
+                        <VBox alignment="CENTER" spacing="12">
+                            <Label text="📅" style="-fx-font-size: 40px;"/>
+                            <Label text="Aucun événement trouvé" style="-fx-font-size: 14px; -fx-text-fill: #5a5f73;"/>
+                        </VBox>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
+

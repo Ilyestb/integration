@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.GestionOffreController"
+            prefWidth="860" prefHeight="700"
+            style="-fx-background-color: #0f1117;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16"
+              style="-fx-padding: 20 32; -fx-background-color: #16181f;
+                     -fx-border-color: #2a2d3a; -fx-border-width: 0 0 1 0;">
+            <Button text="← Retour" onAction="#handleBack"
+                    style="-fx-background-color: transparent; -fx-text-fill: #8890aa; -fx-font-size: 13px;
+                           -fx-cursor: hand; -fx-padding: 6 12; -fx-border-color: #2a2d3a;
+                           -fx-border-radius: 6; -fx-background-radius: 6;"/>
+            <VBox>
+                <Label text="Modifier l'Offre"
+                       style="-fx-font-size: 20px; -fx-font-weight: 700; -fx-text-fill: #e8e8f0;
+                              -fx-font-family: 'Georgia';"/>
+                <HBox spacing="6" alignment="CENTER_LEFT">
+                    <Label text="ID :" style="-fx-font-size: 11px; -fx-text-fill: #5a5f73;"/>
+                    <Label fx:id="idLabel" text="#—"
+                           style="-fx-font-size: 11px; -fx-text-fill: #c9a96e; -fx-font-family: 'Courier New';"/>
+                </HBox>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statutBadge" text="—"
+                   style="-fx-padding: 4 14; -fx-background-radius: 20; -fx-font-size: 12px;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true"
+                    style="-fx-background-color: #0f1117; -fx-background: #0f1117; -fx-border-color: transparent;">
+            <VBox spacing="24" style="-fx-padding: 32 40;">
+
+                <!-- Champ ID caché -->
+                <TextField fx:id="idField" visible="false" managed="false"/>
+
+                <HBox spacing="20">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Titre de l'offre *"
+                               style="-fx-font-size: 11px; -fx-text-fill: #8890aa; -fx-font-family: 'Courier New';"/>
+                        <TextField fx:id="titreField"
+                                   style="-fx-background-color: #16181f; -fx-text-fill: #e8e8f0; -fx-font-size: 13px;
+                                          -fx-padding: 12 16; -fx-background-radius: 8; -fx-border-color: #2a2d3a;
+                                          -fx-border-radius: 8;"/>
+                    </VBox>
+                    <VBox spacing="6" prefWidth="200">
+                        <Label text="Type d'offre *"
+                               style="-fx-font-size: 11px; -fx-text-fill: #8890aa; -fx-font-family: 'Courier New';"/>
+                        <ComboBox fx:id="typeField" maxWidth="Infinity"
+                                  style="-fx-background-color: #16181f; -fx-font-size: 13px;
+                                         -fx-border-color: #2a2d3a; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                    </VBox>
+                </HBox>
+
+                <VBox spacing="6">
+                    <Label text="Description"
+                           style="-fx-font-size: 11px; -fx-text-fill: #8890aa; -fx-font-family: 'Courier New';"/>
+                    <TextArea fx:id="descriptionField" prefRowCount="4"
+                              style="-fx-background-color: #16181f; -fx-text-fill: #e8e8f0; -fx-font-size: 13px;
+                                     -fx-padding: 12 16; -fx-background-radius: 8; -fx-border-color: #2a2d3a;
+                                     -fx-border-radius: 8;"/>
+                </VBox>
+
+                <HBox spacing="20">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Prix (TND) *"
+                               style="-fx-font-size: 11px; -fx-text-fill: #8890aa; -fx-font-family: 'Courier New';"/>
+                        <TextField fx:id="prixField"
+                                   style="-fx-background-color: #16181f; -fx-text-fill: #c9a96e; -fx-font-size: 16px;
+                                          -fx-font-weight: 700; -fx-padding: 12 16; -fx-background-radius: 8;
+                                          -fx-border-color: rgba(201,169,110,0.4); -fx-border-radius: 8;"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Places disponibles *"
+                               style="-fx-font-size: 11px; -fx-text-fill: #8890aa; -fx-font-family: 'Courier New';"/>
+                        <TextField fx:id="placesField"
+                                   style="-fx-background-color: #16181f; -fx-text-fill: #e8e8f0; -fx-font-size: 13px;
+                                          -fx-padding: 12 16; -fx-background-radius: 8; -fx-border-color: #2a2d3a;
+                                          -fx-border-radius: 8;"/>
+                    </VBox>
+                    <VBox spacing="6" prefWidth="180">
+                        <Label text="Statut *"
+                               style="-fx-font-size: 11px; -fx-text-fill: #8890aa; -fx-font-family: 'Courier New';"/>
+                        <ComboBox fx:id="statutField" maxWidth="Infinity"
+                                  style="-fx-background-color: #16181f; -fx-font-size: 13px;
+                                         -fx-border-color: #2a2d3a; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="20">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Date de début *"
+                               style="-fx-font-size: 11px; -fx-text-fill: #8890aa; -fx-font-family: 'Courier New';"/>
+                        <DatePicker fx:id="dateDebutField" maxWidth="Infinity"
+                                    style="-fx-background-color: #16181f; -fx-font-size: 13px;
+                                           -fx-border-color: #2a2d3a; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Date de fin *"
+                               style="-fx-font-size: 11px; -fx-text-fill: #8890aa; -fx-font-family: 'Courier New';"/>
+                        <DatePicker fx:id="dateFinField" maxWidth="Infinity"
+                                    style="-fx-background-color: #16181f; -fx-font-size: 13px;
+                                           -fx-border-color: #2a2d3a; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                    </VBox>
+                </HBox>
+
+                <VBox spacing="6">
+                    <Label text="Image (chemin ou URL)"
+                           style="-fx-font-size: 11px; -fx-text-fill: #8890aa; -fx-font-family: 'Courier New';"/>
+                    <HBox spacing="10">
+                        <TextField fx:id="imageField" HBox.hgrow="ALWAYS"
+                                   style="-fx-background-color: #16181f; -fx-text-fill: #e8e8f0; -fx-font-size: 13px;
+                                          -fx-padding: 12 16; -fx-background-radius: 8; -fx-border-color: #2a2d3a;
+                                          -fx-border-radius: 8;"/>
+                        <Button text="📂 Parcourir" onAction="#handleBrowseImage"
+                                style="-fx-background-color: #2a2d3a; -fx-text-fill: #8890aa; -fx-font-size: 12px;
+                                       -fx-padding: 12 16; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Zone suppression -->
+                <VBox spacing="10" style="-fx-padding: 16 0 0 0; -fx-border-color: #2a2d3a; -fx-border-width: 1 0 0 0;">
+                    <Label text="ZONE DANGEREUSE"
+                           style="-fx-font-size: 10px; -fx-text-fill: rgba(232,125,125,0.4);
+                                  -fx-font-family: 'Courier New'; -fx-padding: 8 0 0 0;"/>
+                    <HBox alignment="CENTER_LEFT" spacing="16"
+                          style="-fx-background-color: rgba(232,125,125,0.06); -fx-padding: 16;
+                                 -fx-background-radius: 8; -fx-border-color: rgba(232,125,125,0.2);
+                                 -fx-border-radius: 8;">
+                        <VBox HBox.hgrow="ALWAYS">
+                            <Label text="Supprimer cette offre"
+                                   style="-fx-font-size: 13px; -fx-text-fill: #e87d7d;"/>
+                            <Label text="Cette action est irréversible."
+                                   style="-fx-font-size: 11px; -fx-text-fill: #5a5f73;"/>
+                        </VBox>
+                        <Button text="🗑  Supprimer" onAction="#handleDelete"
+                                style="-fx-background-color: rgba(232,125,125,0.15); -fx-text-fill: #e87d7d;
+                                       -fx-font-size: 12px; -fx-padding: 10 16; -fx-background-radius: 8;
+                                       -fx-border-color: rgba(232,125,125,0.3); -fx-border-radius: 8;
+                                       -fx-cursor: hand;"/>
+                    </HBox>
+                </VBox>
+
+                <Label fx:id="errorLabel" text="" visible="false" managed="false"
+                       maxWidth="Infinity"
+                       style="-fx-font-size: 12px; -fx-padding: 8 12; -fx-background-radius: 6;"/>
+
+                <HBox spacing="12" alignment="CENTER_RIGHT" style="-fx-padding: 8 0 0 0;">
+                    <Button text="Annuler" onAction="#handleBack"
+                            style="-fx-background-color: transparent; -fx-text-fill: #8890aa; -fx-font-size: 13px;
+                                   -fx-padding: 12 24; -fx-background-radius: 8; -fx-border-color: #2a2d3a;
+                                   -fx-border-radius: 8; -fx-cursor: hand;"/>
+                    <Button text="✓  Enregistrer les modifications" onAction="#handleUpdate"
+                            style="-fx-background-color: #c9a96e; -fx-text-fill: #16181f; -fx-font-size: 13px;
+                                   -fx-font-weight: 700; -fx-padding: 12 28; -fx-background-radius: 8;
+                                   -fx-cursor: hand;"/>
+                </HBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
