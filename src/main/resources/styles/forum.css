@@ -1,0 +1,967 @@
+/* =========================================================
+   1️⃣ GLOBAL
+========================================================= */
+.root {
+    -fx-background-color: #f5f7fa;
+    -fx-font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* =========================================================
+   2️⃣ HEADER
+========================================================= */
+.header {
+    -fx-background-color: linear-gradient(to right, #2c3e50, #3498db);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 5);
+
+}
+
+.header-title {
+    -fx-text-fill: white;
+    -fx-font-family: 'Roboto', 'Segoe UI', sans-serif;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+
+/* ======================================== */
+/* BARRE DE NAVIGATION                      */
+/* ======================================== */
+
+.nav-bar {
+    -fx-background-color: #2c3e50;
+    -fx-padding: 0;
+    -fx-spacing: 0;
+    -fx-border-color: #34495e;
+    -fx-border-width: 0 0 2 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 10, 0, 0, 5);
+}
+
+.nav-tab {
+    -fx-background-color: transparent;
+    -fx-text-fill: #f9fafb;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-padding: 20 28;
+    -fx-cursor: hand;
+    -fx-border-width: 0 0 3 0;
+    -fx-border-color: transparent;
+}
+
+.nav-tab:hover {
+    -fx-background-color: #34495e;
+    -fx-text-fill: white;
+}
+
+.nav-tab.active {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316);
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+    -fx-font-weight: 700;
+}
+
+/* ======================================== */
+/* FIL D'ARIANE                             */
+/* ======================================== */
+
+.breadcrumb {
+    -fx-background-color: #ffffff;
+    -fx-padding: 18 35;
+    -fx-spacing: 12;
+    -fx-border-color: #e1e8ed;
+    -fx-border-width: 0 0 1 0;
+}
+
+.breadcrumb-home {
+    -fx-font-size: 18px;
+    -fx-text-fill: #27ae60;
+    -fx-font-weight: 600;
+}
+
+.breadcrumb-separator {
+    -fx-text-fill: #bdc3c7;
+    -fx-font-size: 14px;
+}
+
+.breadcrumb-text {
+    -fx-font-size: 15px;
+    -fx-text-fill: #2c3e50;
+    -fx-font-weight: 600;
+}
+
+/* ======================================== */
+/* ZONE DE RECHERCHE                        */
+/* ======================================== */
+
+.search-container {
+    -fx-background-color: linear-gradient(to right, #2c3e50, #34495e);
+    -fx-padding: 35;
+    -fx-spacing: 15;
+}
+
+.search-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 16 24;
+    -fx-font-size: 14px;
+    -fx-pref-width: 700;
+    -fx-prompt-text-fill: #95a5a6;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 15, 0, 0, 3);
+}
+
+.search-field:focused {
+    -fx-border-color: #facc15;
+    -fx-effect: dropshadow(gaussian, rgba(250, 204, 21, 0.3), 20, 0, 0, 5);
+}
+
+.btn-search {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316);
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-padding: 16 35;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 8, 0, 0, 2);
+}
+
+.btn-search:hover {
+    -fx-background-color: linear-gradient(to right, #f97316, #facc15);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 12, 0, 0, 4);
+}
+
+.btn-advanced-search {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-padding: 16 24;
+    -fx-cursor: hand;
+    -fx-border-color: rgba(255, 255, 255, 0.3);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+}
+
+.btn-advanced-search:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.25);
+    -fx-border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ======================================== */
+/* TITRE PRINCIPAL                          */
+/* ======================================== */
+
+.page-title {
+    -fx-font-size: 32px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #2c3e50;
+    -fx-padding: 35 35 25 35;
+    -fx-font-family: "Poppins", sans-serif;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 6, 0, 0, 3);
+    -fx-letter-spacing: 2px;
+}
+
+/* ======================================== */
+/* SECTIONS                                 */
+/* ======================================== */
+
+.section-container {
+    -fx-background-color: #ffffff;
+    -fx-border-radius: 15;
+    -fx-background-radius: 15;
+    -fx-padding: 0;
+    -fx-spacing: 0;
+    -fx-margin: 0 35 30 35;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 10, 0, 0, 5);
+    -fx-border-color: #e1e8ed;
+    -fx-border-width: 1;
+}
+
+.section-header {
+    -fx-background-color: linear-gradient(to bottom, #34495e, #2c3e50);
+    -fx-padding: 20 35;
+    -fx-border-color: #e1e8ed;
+    -fx-border-width: 0 0 1 0;
+}
+
+.section-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+    -fx-text-fill: white;
+    -fx-text-transform: uppercase;
+}
+
+/* ======================================== */
+/* ITEMS DE DISCUSSION                      */
+/* ======================================== */
+
+.discussion-item {
+    -fx-background-color: #ffffff;
+    -fx-padding: 22 35;
+    -fx-border-color: #ecf0f1;
+    -fx-border-width: 0 0 1 0;
+    -fx-alignment: center-left;
+    -fx-spacing: 25;
+}
+
+.discussion-item:hover {
+    -fx-background-color: #f8f9fa;
+}
+
+.discussion-item:last-visible {
+    -fx-border-width: 0;
+}
+
+.discussion-icon {
+    -fx-font-size: 26px;
+    -fx-min-width: 40;
+    -fx-alignment: center;
+}
+
+.icon-pin-red {
+    -fx-text-fill: #e74c3c;
+}
+
+.icon-bubble {
+    -fx-text-fill: #f97316;
+}
+
+.discussion-content {
+    -fx-spacing: 8;
+    -fx-hgrow: always;
+}
+
+.discussion-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #2c3e50;
+    -fx-cursor: hand;
+}
+
+.discussion-title:hover {
+    -fx-text-fill: #f97316;
+    -fx-underline: true;
+}
+
+.discussion-meta {
+    -fx-font-size: 13px;
+    -fx-text-fill: #95a5a6;
+}
+
+.discussion-stats {
+    -fx-spacing: 40;
+    -fx-alignment: center-right;
+}
+
+.stat-item {
+    -fx-alignment: center;
+    -fx-min-width: 80;
+    -fx-padding: 10 15;
+    -fx-background-color: #f8f9fa;
+    -fx-background-radius: 10;
+}
+
+.stat-value {
+    -fx-font-size: 20px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #2c3e50;
+}
+
+.stat-label {
+    -fx-font-size: 10px;
+    -fx-text-fill: #7f8c8d;
+    -fx-text-transform: uppercase;
+}
+
+.last-message {
+    -fx-min-width: 230;
+    -fx-max-width: 260;
+    -fx-spacing: 6;
+    -fx-padding: 12 18;
+    -fx-background-color: #f8f9fa;
+    -fx-background-radius: 10;
+}
+
+.last-message-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #2c3e50;
+    -fx-font-weight: 600;
+}
+
+.last-message-date {
+    -fx-font-size: 12px;
+    -fx-text-fill: #95a5a6;
+}
+
+/* ======================================== */
+/* BOUTONS D'ACTION                         */
+/* ======================================== */
+
+.action-buttons {
+    -fx-spacing: 12;
+    -fx-alignment: center;
+    -fx-padding: 0 10;
+}
+
+.btn-edit {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316);
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+    -fx-padding: 12 28;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-min-width: 110;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 8, 0, 0, 2);
+}
+
+.btn-edit:hover {
+    -fx-background-color: linear-gradient(to right, #f97316, #facc15);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 12, 0, 0, 4);
+    -fx-translate-y: -2;
+}
+
+.btn-edit:pressed {
+    -fx-translate-y: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, 1);
+}
+
+.btn-delete {
+    -fx-background-color: linear-gradient(to bottom, #e74c3c, #c0392b);
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+    -fx-padding: 12 28;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-min-width: 110;
+    -fx-effect: dropshadow(gaussian, rgba(231, 76, 60, 0.3), 6, 0, 0, 2);
+}
+
+.btn-delete:hover {
+    -fx-background-color: linear-gradient(to bottom, #c0392b, #a93226);
+    -fx-effect: dropshadow(gaussian, rgba(231, 76, 60, 0.5), 10, 0, 0, 4);
+    -fx-translate-y: -2;
+}
+
+.btn-delete:pressed {
+    -fx-translate-y: 1;
+    -fx-effect: dropshadow(gaussian, rgba(231, 76, 60, 0.2), 4, 0, 0, 1);
+}
+
+/* ======================================== */
+/* BOUTON NOUVELLE DISCUSSION               */
+/* ======================================== */
+
+.new-discussion-btn {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316);
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: 700;
+    -fx-padding: 14 30;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-min-width: 180;
+    -fx-min-height: 45;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 8, 0, 0, 2);
+    -fx-graphic-text-gap: 10;
+}
+
+.new-discussion-btn:hover {
+    -fx-background-color: linear-gradient(to right, #f97316, #facc15);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 12, 0, 0, 4);
+    -fx-translate-y: -2;
+}
+
+.new-discussion-btn:pressed {
+    -fx-translate-y: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, 1);
+}
+
+/* ======================================== */
+/* SCROLLBAR                                */
+/* ======================================== */
+
+.scroll-pane > .viewport {
+    -fx-background-color: #ecf0f1;
+}
+
+.scroll-bar {
+    -fx-background-color: #ecf0f1;
+    -fx-pref-width: 12;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316);
+    -fx-background-radius: 6;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: linear-gradient(to right, #f97316, #facc15);
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+}
+
+/* ======================================== */
+/* CONTENEUR                                */
+/* ======================================== */
+
+.main-container {
+    -fx-background-color: #ecf0f1;
+    -fx-padding: 0;
+}
+
+.content-wrapper {
+    -fx-background-color: #ecf0f1;
+}
+
+/* ======================================== */
+/* LIENS                                    */
+/* ======================================== */
+
+.author-link {
+    -fx-text-fill: #f97316;
+    -fx-cursor: hand;
+    -fx-font-weight: 600;
+}
+
+.author-link:hover {
+    -fx-text-fill: #facc15;
+    -fx-underline: true;
+}
+
+.date-text {
+    -fx-text-fill: #95a5a6;
+    -fx-font-size: 13px;
+}
+
+.separator {
+    -fx-text-fill: #ecf0f1;
+}
+
+/* ======================================== */
+/* CARD STYLE (NOUVEAU)                     */
+/* ======================================== */
+
+.card {
+    -fx-background-color: white;
+    -fx-padding: 20;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 10, 0, 0, 5);
+}
+
+/* ======================================== */
+/* INPUTS STYLE (NOUVEAU)                   */
+/* ======================================== */
+
+.text-field {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+/* ======================================== */
+/* SECTION FILTRES                          */
+/* ======================================== */
+
+.filter-section {
+    -fx-background-color: #ffffff;
+    -fx-padding: 20;
+    -fx-spacing: 15;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 5);
+    -fx-border-color: #e1e8ed;
+    -fx-border-width: 1;
+    -fx-border-radius: 15;
+}
+
+.filter-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #2c3e50;
+    -fx-font-family: "Poppins", sans-serif;
+}
+
+.filter-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #34495e;
+}
+
+.date-picker {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #e1e8ed;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-pref-width: 150;
+}
+
+.date-picker:focused {
+    -fx-border-color: #f97316;
+    -fx-effect: dropshadow(gaussian, rgba(249, 115, 22, 0.2), 8, 0, 0, 2);
+}
+
+.period-combo {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #e1e8ed;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.period-combo:focused {
+    -fx-border-color: #f97316;
+}
+
+.letter-filter-btn {
+    -fx-background-color: #f8f9fa;
+    -fx-text-fill: #2c3e50;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 8 12;
+    -fx-background-radius: 6;
+    -fx-border-color: #e1e8ed;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+    -fx-min-width: 40;
+}
+
+.letter-filter-btn:hover {
+    -fx-background-color: #e9ecef;
+    -fx-border-color: #f97316;
+}
+
+.letter-filter-btn.active-letter-filter {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316);
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(249, 115, 22, 0.3), 6, 0, 0, 2);
+}
+
+.clear-filters-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-padding: 8 16;
+    -fx-background-radius: 8;
+    -fx-border-color: #e74c3c;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+}
+
+.clear-filters-btn:hover {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+}
+
+.filter-stats {
+    -fx-font-size: 13px;
+    -fx-text-fill: #7f8c8d;
+    -fx-font-style: italic;
+}
+
+/* Ajustements pour les boutons de navigation */
+.main-menu {
+    -fx-background-color: #2c3e50;
+    -fx-padding: 10 20;
+}
+
+.menu-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ecf0f1;
+    -fx-font-size: 14px;
+    -fx-padding: 10 20;
+}
+
+.menu-item:hover {
+    -fx-background-color: #34495e;
+}
+
+.breadcrumb {
+    -fx-background-color: #ffffff;
+    -fx-padding: 12 20;
+    -fx-border-color: #e1e8ed;
+    -fx-border-width: 0 0 1 0;
+}
+
+.breadcrumb-icon {
+    -fx-font-size: 16px;
+}
+
+.breadcrumb-separator {
+    -fx-text-fill: #95a5a6;
+    -fx-font-size: 14px;
+}
+
+.breadcrumb-text {
+    -fx-text-fill: #2c3e50;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+}
+
+.search-container {
+    -fx-background-color: linear-gradient(to right, #2c3e50, #34495e);
+    -fx-padding: 20;
+    -fx-border-radius: 15;
+    -fx-background-radius: 15;
+}
+
+.search-field {
+    -fx-background-color: #ffffff;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 12 18;
+    -fx-font-size: 14px;
+    -fx-prompt-text-fill: #95a5a6;
+}
+
+.search-button {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316);
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-padding: 12 25;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.search-button:hover {
+    -fx-background-color: linear-gradient(to right, #f97316, #facc15);
+}
+
+.forum-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #2c3e50;
+    -fx-padding: 20 0 10 0;
+}
+
+.section-header {
+    -fx-background-color: linear-gradient(to bottom, #34495e, #2c3e50);
+    -fx-padding: 15 20;
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-font-size: 14px;
+}
+
+
+
+
+
+/******************************************** NOUVEAU **********************************************/
+
+/* ======================================== */
+/* FORUM - STYLE MODERNE (comme le 2e CSS)  */
+/* ======================================== */
+
+.root, .main-container, .content-wrapper {
+    -fx-background-color: #f5f7fa;
+    -fx-font-family: "Segoe UI", "Poppins", "System", sans-serif;
+    -fx-font-size: 14px;
+}
+
+/* ======================================== */
+/* NAV BAR (bleu nuit moderne)              */
+/* ======================================== */
+.nav-bar, .main-menu {
+    -fx-background-color: linear-gradient(to bottom, #1e293b, #0f172a);
+    -fx-padding: 10 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 15, 0, 0, 5);
+    -fx-border-color: transparent;
+}
+
+.nav-tab, .menu-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-padding: 12 18;
+    -fx-alignment: CENTER_LEFT;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+.nav-tab:hover, .menu-item:hover {
+    -fx-background-color: #334155;
+    -fx-text-fill: white;
+}
+
+.nav-tab.active {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.30), 10, 0, 0, 0);
+}
+
+/* ======================================== */
+/* BREADCRUMB (barre blanche soft)          */
+/* ======================================== */
+.breadcrumb {
+    -fx-background-color: white;
+    -fx-padding: 12 20;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.breadcrumb-home, .breadcrumb-text {
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: 600;
+}
+
+.breadcrumb-separator, .date-text {
+    -fx-text-fill: #94a3b8;
+}
+
+/* ======================================== */
+/* TITRE                                    */
+/* ======================================== */
+.page-title, .forum-title {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Poppins";
+    -fx-padding: 20 20 10 20;
+    -fx-effect: none;
+}
+
+/* ======================================== */
+/* SEARCH (style “top bar”)                 */
+/* ======================================== */
+.search-container {
+    -fx-background-color: transparent;
+    -fx-padding: 15 20;
+}
+
+.search-field {
+    -fx-background-color: white;
+    -fx-background-radius: 30;
+    -fx-border-radius: 30;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1.5;
+    -fx-padding: 10 18;
+    -fx-font-size: 14px;
+    -fx-prompt-text-fill: #94a3b8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 0);
+}
+
+.search-field:focused {
+    -fx-border-color: #3b82f6;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.10), 15, 0, 0, 0);
+}
+
+.btn-search, .search-button, .primary-button, .menu-btn-modern {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-padding: 10 25;
+    -fx-background-radius: 30;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.30), 15, 0, 0, 0);
+}
+
+.btn-search:hover, .search-button:hover, .primary-button:hover, .menu-btn-modern:hover {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316);
+    -fx-text-fill: white;
+}
+
+.btn-advanced-search {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #475569;
+    -fx-font-weight: 600;
+    -fx-padding: 10 20;
+    -fx-background-radius: 30;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 30;
+    -fx-cursor: hand;
+}
+
+.btn-advanced-search:hover {
+    -fx-background-color: #e2e8f0;
+}
+
+/* ======================================== */
+/* SECTIONS / CARDS                         */
+/* ======================================== */
+.section-container, .card, .filter-section {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 15, 0, 0, 5);
+}
+
+.section-header {
+    -fx-background-color: linear-gradient(to bottom, #1e293b, #0f172a);
+    -fx-padding: 15 20;
+    -fx-border-color: transparent;
+}
+
+.section-title {
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+}
+
+/* ======================================== */
+/* DISCUSSION ITEMS                         */
+/* ======================================== */
+.discussion-item {
+    -fx-background-color: white;
+    -fx-padding: 18 20;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 0 0 1 0;
+    -fx-alignment: center-left;
+    -fx-spacing: 20;
+}
+
+.discussion-item:hover {
+    -fx-background-color: #f8fafc;
+}
+
+.discussion-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #0f172a;
+    -fx-cursor: hand;
+}
+
+.discussion-title:hover {
+    -fx-text-fill: #3b82f6;
+    -fx-underline: true;
+}
+
+.discussion-meta {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748b;
+}
+
+.discussion-icon {
+    -fx-font-size: 24px;
+    -fx-min-width: 40;
+    -fx-alignment: center;
+}
+
+.icon-pin-red {
+    -fx-text-fill: #ef4444;
+}
+.icon-bubble {
+    -fx-text-fill: #3b82f6;
+}
+
+/* Stats */
+.stat-item, .last-message {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 14;
+    -fx-padding: 10 14;
+}
+
+.stat-value {
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: 800;
+}
+
+.stat-label, .last-message-date {
+    -fx-text-fill: #64748b;
+}
+
+/* ======================================== */
+/* ACTION BUTTONS                           */
+/* ======================================== */
+.btn-edit {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+    -fx-padding: 10 18;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.25), 10, 0, 0, 0);
+}
+
+.btn-edit:hover {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316);
+}
+
+.btn-delete {
+    -fx-background-color: rgba(239,68,68,0.10);
+    -fx-text-fill: #ef4444;
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+    -fx-padding: 10 18;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+    -fx-border-color: rgba(239,68,68,0.30);
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+}
+
+.btn-delete:hover {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+}
+
+/* Nouveau sujet */
+.new-discussion-btn {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: 700;
+    -fx-padding: 12 22;
+    -fx-background-radius: 30;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.30), 15, 0, 0, 0);
+}
+
+.new-discussion-btn:hover {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316);
+}
+
+/* ======================================== */
+/* LINKS                                   */
+/* ======================================== */
+.author-link {
+    -fx-text-fill: #3b82f6;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+.author-link:hover {
+    -fx-text-fill: #1d4ed8;
+    -fx-underline: true;
+}
+
+/* ======================================== */
+/* SCROLLBAR                                */
+/* ======================================== */
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #cbd5e1;
+    -fx-background-radius: 6;
+}
+.scroll-bar .thumb:hover {
+    -fx-background-color: #94a3b8;
+}
+
+/* ======================================== */
+/* INPUTS                                   */
+/* ======================================== */
+.text-field, .date-picker, .period-combo {
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-background-color: white;
+}
+
+
+

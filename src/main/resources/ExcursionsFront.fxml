@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<?import javafx.scene.web.WebView?>
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.ExcursionFrontController"
+            prefHeight="650" prefWidth="1300"
+            minHeight="550" minWidth="1000"
+            stylesheets="@/styles/Dashboard_Front.css"
+            styleClass="excursions-container">
+
+    <top>
+        <VBox spacing="15" styleClass="excursions-header">
+            <padding>
+                <Insets top="20" right="25" bottom="10" left="25"/>
+            </padding>
+
+            <!-- Titre et recherche -->
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label text="🗺 Nos Excursions" styleClass="page-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <!-- Barre de recherche -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Rechercher une destination..."
+                           HBox.hgrow="ALWAYS" styleClass="search-field">
+                    <padding>
+                        <Insets left="35" right="15" top="10" bottom="10"/>
+                    </padding>
+                </TextField>
+
+                <Button fx:id="btnAvailableGuides" text="Guides disponibles"
+                        styleClass="primary-button" onAction="#showAvailableGuides"/>
+
+
+                <Button text="📚 Catalogue PDF" onAction="#exportCataloguePdf" styleClass="menu-btn-modern"/>
+                <Button text="🧑‍💼 Guides PDF" onAction="#exportGuidesPdf" styleClass="menu-btn-modern"/>
+            </HBox>
+
+            <!-- Filtres rapides -->
+            <HBox spacing="8" styleClass="filters-bar">
+                <Label text="Populaires" styleClass="filter-chip"/>
+                <Label text="Meilleurs prix" styleClass="filter-chip"/>
+                <Label text="Nouveautés" styleClass="filter-chip"/>
+                <Label text="Proches de moi" styleClass="filter-chip"/>
+                <Label text="Recommandés" styleClass="filter-chip"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="excursions-scroll">
+            <GridPane fx:id="excursionsGrid" hgap="20" vgap="20" styleClass="excursions-grid">
+                <padding>
+                    <Insets top="15" right="25" bottom="25" left="25"/>
+                </padding>
+            </GridPane>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

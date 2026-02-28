@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.ForumController"
+            stylesheets="styles/forum.css">
+
+    <!-- Barre de navigation -->
+    <top>
+        <VBox spacing="15" styleClass="excursions-header">
+            <padding>
+                <Insets top="20" right="25" bottom="10" left="25"/>
+            </padding>
+
+            <!-- Titre et recherche -->
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label text="💬 Forum TravelEase" styleClass="page-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <!-- Barre de recherche -->
+            <HBox styleClass="search-container" spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText=" 🔍 " styleClass="search-field" HBox.hgrow="ALWAYS"/>
+                <Button text="Rechercher" onAction="#handleSearch" styleClass="search-button"/>
+            </HBox>
+
+
+        </VBox>
+    </top>
+
+    <!-- Contenu principal -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="main-scroll">
+            <VBox styleClass="main-container" spacing="15">
+                <padding>
+                    <Insets top="20" right="30" bottom="20" left="30"/>
+                </padding>
+
+
+
+                <!-- Section des filtres -->
+                <VBox styleClass="filter-section" spacing="15">
+                    <Label text="Filtres" styleClass="filter-title"/>
+
+                    <!-- Filtre par date -->
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="Date:" styleClass="filter-label"/>
+                        <DatePicker fx:id="dateDebutPicker" promptText="Date début" styleClass="date-picker"/>
+                        <Label text="au" styleClass="filter-label"/>
+                        <DatePicker fx:id="dateFinPicker" promptText="Date fin" styleClass="date-picker"/>
+                        <ComboBox fx:id="periodeCombo" promptText="Période" styleClass="period-combo" prefWidth="150"/>
+                    </HBox>
+
+                    <!-- Filtre alphabétique -->
+                    <VBox spacing="10">
+                        <Label text="Première lettre:" styleClass="filter-label"/>
+                        <HBox spacing="5" alignment="CENTER_LEFT">
+                            <Button fx:id="btnFiltreLettreAll" text="Tous" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreA" text="A" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreB" text="B" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreC" text="C" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreD" text="D" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreE" text="E" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreF" text="F" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreG" text="G" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreH" text="H" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreI" text="I" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreJ" text="J" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreK" text="K" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreL" text="L" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreM" text="M" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreN" text="N" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreO" text="O" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreP" text="P" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreQ" text="Q" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreR" text="R" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreS" text="S" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreT" text="T" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreU" text="U" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreV" text="V" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreW" text="W" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreX" text="X" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreY" text="Y" styleClass="letter-filter-btn"/>
+                            <Button fx:id="btnFiltreLettreZ" text="Z" styleClass="letter-filter-btn"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Bouton effacer et statistiques -->
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <Button fx:id="btnEffacerFiltres" text="Effacer les filtres" styleClass="clear-filters-btn"/>
+                        <Label fx:id="filtreStatsLabel" styleClass="filter-stats"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Titre -->
+                <Label text="Forum TravelEase" styleClass="forum-title" alignment="CENTER_LEFT"/>
+
+                <!-- Section ANNONCES -->
+                <VBox styleClass="section-container">
+                    <Label text="ANNONCES" styleClass="section-header"/>
+                    <VBox fx:id="annoncesContainer" styleClass="content-container"/>
+                </VBox>
+
+                <!-- Section DISCUSSIONS -->
+                <VBox styleClass="section-container">
+                    <Label text="POSTS" styleClass="section-header"/>
+                    <VBox fx:id="discussionsContainer" styleClass="content-container"/>
+                </VBox>
+
+                <!-- Boutons d'action -->
+                <HBox spacing="15" alignment="CENTER">
+                    <Button text="💬 Nouvelle Discussion" onAction="#showDiscussion" styleClass="new-discussion-btn"/>
+                    <Button text="📝 Nouveau Post" onAction="#openNewDiscussionDialog" styleClass="new-discussion-btn"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

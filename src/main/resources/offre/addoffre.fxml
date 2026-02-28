@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.GestionOffreController"
+            prefWidth="860" prefHeight="700"
+            stylesheets="@/styles/main.css"
+            style="-fx-background-color: #f5f7fa;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16"
+              style="-fx-padding: 18 32; -fx-background-color: linear-gradient(to right, #2c3e50, #3498db);
+                     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 8, 0, 0, 4);">
+            <Button text="← Retour" onAction="#handleBack"
+                    style="-fx-background-color: rgba(255,255,255,0.2); -fx-text-fill: white;
+                           -fx-font-size: 13px; -fx-cursor: hand; -fx-padding: 7 14;
+                           -fx-border-color: rgba(255,255,255,0.4); -fx-border-radius: 6; -fx-background-radius: 6;"/>
+            <VBox>
+                <Label text="Nouvelle Offre"
+                       style="-fx-font-size: 20px; -fx-font-weight: 700; -fx-text-fill: white;"/>
+                <Label text="Remplissez les informations pour créer une offre"
+                       style="-fx-font-size: 11px; -fx-text-fill: rgba(255,255,255,0.7);"/>
+            </VBox>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true"
+                    style="-fx-background-color: #f5f7fa; -fx-background: #f5f7fa; -fx-border-color: transparent;">
+            <VBox spacing="20" style="-fx-padding: 28 40;">
+
+                <HBox spacing="16">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Titre de l'offre *" style="-fx-font-size: 11px; -fx-text-fill: #546e7a; -fx-font-weight: 600;"/>
+                        <TextField fx:id="titreField" promptText="Ex: Pack Djerba All Inclusive"
+                                   style="-fx-background-color: white; -fx-text-fill: #2c3e50; -fx-font-size: 13px;
+                                          -fx-padding: 11 15; -fx-background-radius: 8; -fx-border-color: #ced4da;
+                                          -fx-border-radius: 8; -fx-prompt-text-fill: #95a5a6;"/>
+                    </VBox>
+                    <VBox spacing="6" prefWidth="200">
+                        <Label text="Type d'offre *" style="-fx-font-size: 11px; -fx-text-fill: #546e7a; -fx-font-weight: 600;"/>
+                        <ComboBox fx:id="typeField" maxWidth="Infinity"
+                                  style="-fx-background-color: white; -fx-font-size: 13px;
+                                         -fx-border-color: #ced4da; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                    </VBox>
+                </HBox>
+
+                <VBox spacing="6">
+                    <Label text="Description" style="-fx-font-size: 11px; -fx-text-fill: #546e7a; -fx-font-weight: 600;"/>
+                    <TextArea fx:id="descriptionField" promptText="Décrivez l'offre en détail..." prefRowCount="4"
+                              style="-fx-background-color: white; -fx-text-fill: #2c3e50; -fx-font-size: 13px;
+                                     -fx-padding: 11 15; -fx-background-radius: 8; -fx-border-color: #ced4da;
+                                     -fx-border-radius: 8; -fx-prompt-text-fill: #95a5a6;"/>
+                </VBox>
+
+                <HBox spacing="16">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Prix (TND) *" style="-fx-font-size: 11px; -fx-text-fill: #546e7a; -fx-font-weight: 600;"/>
+                        <TextField fx:id="prixField" promptText="0.00"
+                                   style="-fx-background-color: white; -fx-text-fill: #e67e22; -fx-font-size: 16px;
+                                          -fx-font-weight: 700; -fx-padding: 11 15; -fx-background-radius: 8;
+                                          -fx-border-color: rgba(230,126,34,0.4); -fx-border-radius: 8;
+                                          -fx-prompt-text-fill: #95a5a6;"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Places disponibles *" style="-fx-font-size: 11px; -fx-text-fill: #546e7a; -fx-font-weight: 600;"/>
+                        <TextField fx:id="placesField" promptText="0"
+                                   style="-fx-background-color: white; -fx-text-fill: #2c3e50; -fx-font-size: 13px;
+                                          -fx-padding: 11 15; -fx-background-radius: 8; -fx-border-color: #ced4da;
+                                          -fx-border-radius: 8; -fx-prompt-text-fill: #95a5a6;"/>
+                    </VBox>
+                    <VBox spacing="6" prefWidth="180">
+                        <Label text="Statut *" style="-fx-font-size: 11px; -fx-text-fill: #546e7a; -fx-font-weight: 600;"/>
+                        <ComboBox fx:id="statutField" maxWidth="Infinity"
+                                  style="-fx-background-color: white; -fx-font-size: 13px;
+                                         -fx-border-color: #ced4da; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="16">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Date de début *" style="-fx-font-size: 11px; -fx-text-fill: #546e7a; -fx-font-weight: 600;"/>
+                        <DatePicker fx:id="dateDebutField" maxWidth="Infinity"
+                                    style="-fx-background-color: white; -fx-font-size: 13px;
+                                           -fx-border-color: #ced4da; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Date de fin *" style="-fx-font-size: 11px; -fx-text-fill: #546e7a; -fx-font-weight: 600;"/>
+                        <DatePicker fx:id="dateFinField" maxWidth="Infinity"
+                                    style="-fx-background-color: white; -fx-font-size: 13px;
+                                           -fx-border-color: #ced4da; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                    </VBox>
+                </HBox>
+
+                <VBox spacing="6">
+                    <Label text="Image (chemin ou URL)" style="-fx-font-size: 11px; -fx-text-fill: #546e7a; -fx-font-weight: 600;"/>
+                    <HBox spacing="10">
+                        <TextField fx:id="imageField" promptText="Chemin vers l'image..." HBox.hgrow="ALWAYS"
+                                   style="-fx-background-color: white; -fx-text-fill: #2c3e50; -fx-font-size: 13px;
+                                          -fx-padding: 11 15; -fx-background-radius: 8; -fx-border-color: #ced4da;
+                                          -fx-border-radius: 8; -fx-prompt-text-fill: #95a5a6;"/>
+                        <Button text="📂 Parcourir" onAction="#handleBrowseImage"
+                                style="-fx-background-color: #f8f9fa; -fx-text-fill: #4a5568; -fx-font-size: 12px;
+                                       -fx-padding: 11 16; -fx-background-radius: 8; -fx-border-color: #ced4da;
+                                       -fx-border-radius: 8; -fx-cursor: hand;"/>
+                    </HBox>
+                </VBox>
+
+                <Label fx:id="errorLabel" text="" visible="false" managed="false" maxWidth="Infinity"
+                       style="-fx-font-size: 12px; -fx-padding: 8 12; -fx-background-radius: 6;
+                              -fx-text-fill: #e74c3c; -fx-background-color: rgba(231,76,60,0.08);"/>
+
+                <HBox spacing="12" alignment="CENTER_RIGHT" style="-fx-padding: 8 0 0 0;">
+                    <Button text="Annuler" onAction="#handleBack"
+                            style="-fx-background-color: transparent; -fx-text-fill: #7f8c8d; -fx-font-size: 13px;
+                                   -fx-padding: 11 24; -fx-background-radius: 8; -fx-border-color: #ced4da;
+                                   -fx-border-radius: 8; -fx-cursor: hand;"/>
+                    <Button text="✓  Enregistrer l'offre" onAction="#handleSave"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 13px;
+                                   -fx-font-weight: 700; -fx-padding: 11 28; -fx-background-radius: 8;
+                                   -fx-cursor: hand;
+                                   -fx-effect: dropshadow(gaussian, rgba(52,152,219,0.25), 8, 0, 0, 3);"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

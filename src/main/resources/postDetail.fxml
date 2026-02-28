@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.PostDetailController"
+      stylesheets="styles/postDetail.css">
+
+    <!-- Barre de navigation -->
+    <HBox styleClass="nav-bar" alignment="CENTER_LEFT">
+        <Button text="← Retour au forum" styleClass="btn-back" onAction="#goBack"/>
+    </HBox>
+
+    <!-- En-tête du post -->
+    <VBox styleClass="post-header" spacing="15">
+        <Label fx:id="postTitle" styleClass="post-title"/>
+        <HBox spacing="20" alignment="CENTER_LEFT">
+            <Label fx:id="authorLabel" styleClass="author-label"/>
+            <Label fx:id="dateLabel" styleClass="date-label"/>
+            <Label fx:id="categoryLabel" styleClass="category-label"/>
+        </HBox>
+    </VBox>
+
+    <!-- Contenu du post -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+    <VBox styleClass="post-content">
+        <TextArea fx:id="contentText" styleClass="content-text"
+                  editable="false" wrapText="true"/>
+    </VBox>
+
+    <!-- Stats -->
+    <HBox styleClass="post-stats" spacing="30">
+        <VBox styleClass="stat-item" alignment="CENTER">
+            <Label text="👍" styleClass="stat-icon"/>
+            <Label fx:id="likesCount" styleClass="stat-value"/>
+            <Label text="J'aime" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-item" alignment="CENTER">
+            <Label text="💬" styleClass="stat-icon"/>
+            <Label fx:id="commentsCount" styleClass="stat-value"/>
+            <Label text="Commentaires" styleClass="stat-label"/>
+        </VBox>
+    </HBox>
+
+    <!-- Section commentaires -->
+        <VBox styleClass="comments-section" spacing="25">
+
+            <!-- En-tête commentaires -->
+            <HBox styleClass="comments-header" alignment="CENTER_LEFT">
+                <Label text="💬 Commentaires" styleClass="comments-title"/>
+                <Label fx:id="commentsCountBadge" styleClass="comments-count"/>
+            </HBox>
+
+            <!-- Liste des commentaires -->
+            <VBox fx:id="commentsList" spacing="15"/>
+
+            <!-- Formulaire de commentaire -->
+            <VBox styleClass="comment-form" spacing="20">
+                <Label text="Ajouter un commentaire" styleClass="form-label"/>
+                <TextArea fx:id="commentTextarea" styleClass="comment-textarea"
+                          promptText="Écrivez votre commentaire ici..."/>
+                <Button text="📤 Publier le commentaire" styleClass="btn-submit"
+                        onAction="#submitComment"/>
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+
+</VBox>

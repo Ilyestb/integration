@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.GuideLocalBackController"
+            stylesheets="@styles/GuideLocal-style.css"
+            prefHeight="650" prefWidth="1300"
+            minHeight="550" minWidth="1000"
+            styleClass="root">
+
+    <!-- ===================== TOP : HEADER ===================== -->
+    <top>
+        <VBox spacing="15" styleClass="header">
+            <Label text="Gestion des Guides" styleClass="header-title">
+                <font><Font name="Roboto" size="20"/></font>
+            </Label>
+            <HBox spacing="20" alignment="CENTER_RIGHT">
+                <!-- Bouton Ajouter Guide -->
+                <Button fx:id="btnAjouterGuide" text="➕ Ajouter Guide" onAction="#showAddForm" styleClass="action-button, refresh-button"/>
+                <Button fx:id="btnCharger" text="Rafraîchir" onAction="#chargerGuides"
+                        styleClass="action-button, refresh-button">
+                    <graphic>
+                        <Label text="⟳" styleClass="button-icon"/>
+                    </graphic>
+                </Button>
+            </HBox>
+            <padding>
+                <Insets top="20" right="30" bottom="10" left="30"/>
+            </padding>
+        </VBox>
+    </top>
+
+    <!-- ===================== CENTER : CARTES ===================== -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="content-scroll">
+            <VBox spacing="20">
+                <Label text="📍 Liste des Guides Locaux" styleClass="section-title">
+                    <VBox.margin>
+                        <Insets left="20"/>
+                    </VBox.margin>
+                </Label>
+
+                <FlowPane fx:id="guidesContainer" hgap="20" vgap="20" prefWrapLength="1000" alignment="TOP_LEFT" styleClass="flow-pane">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                </FlowPane>
+
+                <Label fx:id="lblNoGuides" text="Aucun guide disponible" styleClass="no-data-message" visible="false" managed="false"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- ===================== RIGHT : FORMULAIRE ===================== -->
+    <right>
+        <ScrollPane fx:id="formContainer" fitToWidth="true" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER" styleClass="form-scroll" visible="false" managed="false">
+            <VBox spacing="25" styleClass="form-panel" prefWidth="350">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="form-title-box">
+                    <Label text="🧑‍💼" styleClass="form-title-icon"/>
+                    <Label text="Détails du Guide " styleClass="form-title-text"/>
+                </HBox>
+
+                <Separator/>
+
+                <GridPane hgap="10" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="30"/>
+                        <ColumnConstraints percentWidth="70"/>
+                    </columnConstraints>
+
+                    <Label text="Nom :" GridPane.rowIndex="0" styleClass="form-label"/>
+                    <TextField fx:id="tfNomGuide" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="form-field"/>
+
+                    <Label text="Langue :" GridPane.rowIndex="1" styleClass="form-label"/>
+                    <TextField fx:id="tfLangue" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="form-field"/>
+
+                    <Label text="Expérience :" GridPane.rowIndex="2" styleClass="form-label"/>
+                    <TextField fx:id="tfExperience" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="form-field"/>
+
+                    <Label text="Contact :" GridPane.rowIndex="3" styleClass="form-label"/>
+                    <TextField fx:id="tfContact" GridPane.rowIndex="3" GridPane.columnIndex="1" styleClass="form-field"/>
+
+                    <Label text="Disponible :" GridPane.rowIndex="4" styleClass="form-label"/>
+                    <CheckBox fx:id="cbDisponibilite" GridPane.rowIndex="4" GridPane.columnIndex="1" styleClass="form-field"/>
+                </GridPane>
+
+                <Separator/>
+
+                <VBox spacing="12" alignment="CENTER">
+                    <!-- Bouton Ajouter ou Modifier -->
+                    <Button fx:id="btnAjouter" text="➕ Ajouter" onAction="#ajouterOuModifierGuide" styleClass="btn-primary" prefWidth="260"/>
+
+                    <Button fx:id="btnAnnuler" text="↩️ Annuler" onAction="#annulerGuide" styleClass="btn-primary" prefWidth="260"/>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </right>
+
+</BorderPane>

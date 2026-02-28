@@ -1,0 +1,226 @@
+/* Carte météo - Design moderne avec dégradé */
+.meteo-card {
+    -fx-background-color: linear-gradient(to bottom, #ffffff, #f8fafc);
+    -fx-background-radius: 24;
+    -fx-effect: dropshadow(gaussian, rgba(0, 30, 60, 0.15), 20, 0, 0, 8);
+    -fx-border-color: rgba(255, 255, 255, 0.5);
+    -fx-border-radius: 24;
+    -fx-border-width: 1;
+    -fx-padding: 0;
+}
+
+/* Animation d'entrée de la carte - utilisant JavaFX animation */
+.meteo-card {
+    -fx-opacity: 0;
+    -fx-translate-y: 30;
+}
+
+/* En-tête avec dégradé moderne */
+.card-header {
+    -fx-background-color: linear-gradient(to right, #2b3a67, #3a4f8c, #4a67b0);
+    -fx-background-radius: 24 24 0 0;
+    -fx-padding: 20 25 15 25;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+.card-header .label {
+    -fx-text-fill: white;
+    -fx-font-smoothing-type: lcd;
+}
+
+/* Premier label dans l'en-tête - utilisant un style spécifique */
+.card-header .header-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: 800;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 0, 1);
+}
+
+/* Deuxième label dans l'en-tête */
+.card-header .header-subtitle {
+    -fx-font-size: 16px;
+    -fx-font-weight: 500;
+    -fx-opacity: 0.95;
+}
+
+/* Contenu de la carte */
+.card-content {
+    -fx-background-color: white;
+    -fx-background-radius: 0 0 24 24;
+    -fx-padding: 20 25 25 25;
+    -fx-spacing: 15;
+}
+
+/* Lignes d'information avec animation hover */
+.info-row {
+    -fx-padding: 8 0;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+}
+
+.info-row:hover {
+    -fx-background-color: #f0f4ff;
+    -fx-translate-x: 5;
+}
+
+.info-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #5a6a85;
+    -fx-min-width: 75;
+}
+
+.info-value {
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-text-fill: #1a2639;
+}
+
+/* Séparateur animé */
+.custom-separator {
+    -fx-background-color: linear-gradient(to right, #e0e7ff, #3a4f8c, #e0e7ff);
+    -fx-background-radius: 2;
+    -fx-pref-height: 2;
+    -fx-max-width: Infinity;
+    -fx-opacity: 0.7;
+}
+
+/* Badge météo avec effet hover */
+.weather-badge {
+    -fx-background-color: linear-gradient(to right, #dbeafe, #eff6ff);
+    -fx-text-fill: #1e3a8a;
+    -fx-padding: 15 20;
+    -fx-background-radius: 50;
+    -fx-font-size: 18px;
+    -fx-font-weight: 700;
+    -fx-alignment: center;
+    -fx-border-color: #bfdbfe;
+    -fx-border-radius: 50;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.2), 10, 0, 0, 2);
+}
+
+.weather-badge:hover {
+    -fx-background-color: linear-gradient(to right, #bfdbfe, #dbeafe);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.3), 15, 0, 0, 4);
+}
+
+/* Cercles indicateurs modernes */
+.indicator-circle {
+    -fx-background-color: linear-gradient(to right, #ffffff, #f8faff);
+    -fx-background-radius: 50%;
+    -fx-padding: 15 5;
+    -fx-min-width: 110;
+    -fx-min-height: 110;
+    -fx-max-width: 110;
+    -fx-max-height: 110;
+    -fx-border-color: linear-gradient(to right, #cbd5e1, #94a3b8);
+    -fx-border-radius: 50%;
+    -fx-border-width: 2.5;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);
+    -fx-cursor: hand;
+}
+
+.indicator-circle:hover {
+    -fx-background-color: linear-gradient(to right, #f0f4ff, #e6edff);
+    -fx-border-color: #3a4f8c;
+    -fx-scale-x: 1.08;
+    -fx-scale-y: 1.08;
+    -fx-effect: dropshadow(gaussian, rgba(58, 79, 140, 0.25), 15, 0, 0, 5);
+    -fx-rotate: 2;
+}
+
+.indicator-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #1e293b;
+}
+
+.indicator-unit {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748b;
+    -fx-font-weight: 500;
+    -fx-opacity: 0.8;
+}
+
+.indicator-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #475569;
+    -fx-font-weight: 600;
+}
+
+/* Température moyenne avec design moderne */
+.avg-temperature {
+    -fx-background-color: linear-gradient(to right, #f1f5f9, #ffffff, #f1f5f9);
+    -fx-background-radius: 40;
+    -fx-padding: 15 25;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 40;
+    -fx-border-width: 1.5;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.03), 5, 0, 0, 1);
+    -fx-cursor: hand;
+}
+
+.avg-temperature:hover {
+    -fx-background-color: linear-gradient(to right, #e2e8f0, #ffffff, #e2e8f0);
+    -fx-border-color: #3a4f8c;
+    -fx-effect: dropshadow(gaussian, rgba(58, 79, 140, 0.2), 12, 0, 0, 4);
+    -fx-scale-x: 1.01;
+}
+
+.avg-value {
+    -fx-font-size: 26px;
+    -fx-font-weight: 1200;
+    -fx-text-fill: #1e293b;
+}
+
+.avg-label {
+    -fx-font-size: 15px;
+    -fx-text-fill: #475569;
+    -fx-font-weight: 600;
+}
+
+/* Source avec effet hover */
+.source-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748b;
+    -fx-font-style: italic;
+    -fx-padding: 5 12;
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 20;
+}
+
+.source-label:hover {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #1e293b;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+/* Animation de chargement */
+.loading-shimmer {
+    -fx-background-color: linear-gradient(
+            to right,
+            #f1f5f9 0%,
+            #e2e8f0 20%,
+            #f1f5f9 40%
+    );
+}
+
+/* Media queries pour responsivité - JavaFX ne supporte pas @media */
+/* Utiliser des classes séparées pour différentes tailles */
+.meteo-card-small .indicator-circle {
+    -fx-min-width: 90;
+    -fx-min-height: 90;
+    -fx-max-width: 90;
+    -fx-max-height: 90;
+}
+
+.meteo-card-small .indicator-value {
+    -fx-font-size: 22px;
+}
+
+.meteo-card-small .header-title {
+    -fx-font-size: 20px;
+}

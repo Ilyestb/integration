@@ -1,0 +1,915 @@
+/* ============================================ */
+/* DESIGN PROFESSIONNEL - POST DETAIL           */
+/* ============================================ */
+
+.root {
+    -fx-background-color: #ecf0f1;
+    -fx-font-family: "Segoe UI", "Poppins", sans-serif;
+    -fx-font-size: 14px;
+}
+
+/* ============================================ */
+/* BARRE DE NAVIGATION                          */
+/* ============================================ */
+
+.nav-bar {
+    -fx-background-color: #2c3e50;
+    -fx-padding: 20 30;
+    -fx-spacing: 15;
+    -fx-border-color: #34495e;
+    -fx-border-width: 0 0 2 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 10, 0, 0, 5);
+}
+
+.btn-back {
+    -fx-background-color: transparent;
+    -fx-text-fill: #f9fafb;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-padding: 10 20;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-border-color: rgba(255, 255, 255, 0.3);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+
+.btn-back:hover {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316);
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+}
+
+/* ============================================ */
+/* EN-TÊTE DU POST                              */
+/* ============================================ */
+
+.post-header {
+    -fx-background-color: #ffffff;
+    -fx-padding: 30;
+    -fx-spacing: 15;
+    -fx-border-color: #e1e8ed;
+    -fx-border-width: 0 0 1 0;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 10, 0, 0, 5);
+}
+
+.post-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #2c3e50;
+    -fx-font-family: "Poppins", sans-serif;
+    -fx-letter-spacing: 1px;
+}
+
+.post-meta {
+    -fx-spacing: 20;
+    -fx-alignment: center-left;
+}
+
+.author-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #5a6c7d;
+    -fx-font-weight: 500;
+}
+
+.date-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #95a5a6;
+}
+
+.category-label {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316);
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-padding: 5 12;
+    -fx-background-radius: 6;
+    -fx-text-transform: uppercase;
+}
+
+/* ============================================ */
+/* CONTENU DU POST                              */
+/* ============================================ */
+
+.post-content {
+    -fx-background-color: #ffffff;
+    -fx-padding: 30;
+    -fx-spacing: 20;
+    -fx-border-color: #e1e8ed;
+    -fx-border-width: 0 0 1 0;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 10, 0, 0, 5);
+}
+
+.content-text {
+    -fx-font-size: 15px;
+    -fx-text-fill: #2c3e50;
+    -fx-line-spacing: 1.8;
+    -fx-wrap-text: true;
+}
+
+/* ============================================ */
+/* STATS DU POST                                */
+/* ============================================ */
+
+.post-stats {
+    -fx-background-color: #ffffff;
+    -fx-padding: 20 30;
+    -fx-spacing: 30;
+    -fx-border-color: #e1e8ed;
+    -fx-border-width: 0 0 1 0;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 10, 0, 0, 5);
+}
+
+.stat-item {
+    -fx-spacing: 8;
+    -fx-alignment: center;
+    -fx-padding: 10 20;
+    -fx-background-color: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+    -fx-background-radius: 10;
+}
+
+.stat-icon {
+    -fx-font-size: 18px;
+    -fx-text-fill: #f97316;
+}
+
+.stat-value {
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #2c3e50;
+}
+
+.stat-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #7f8c8d;
+    -fx-text-transform: uppercase;
+}
+
+/* ============================================ */
+/* SECTION COMMENTAIRES                         */
+/* ============================================ */
+
+.comments-section {
+    -fx-background-color: #ffffff;
+    -fx-padding: 30;
+    -fx-spacing: 25;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 10, 0, 0, 5);
+}
+
+.comments-header {
+    -fx-spacing: 12;
+    -fx-alignment: center-left;
+    -fx-border-color: #ecf0f1;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 0 20 0;
+}
+
+.comments-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #2c3e50;
+    -fx-font-family: "Poppins", sans-serif;
+}
+
+.comments-count {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316);
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+    -fx-padding: 4 12;
+    -fx-background-radius: 12;
+}
+
+/* ============================================ */
+/* ITEM COMMENTAIRE                             */
+/* ============================================ */
+
+.comment-item {
+    -fx-background-color: #f8f9fa;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 22;
+    -fx-spacing: 15;
+    -fx-border-color: #ecf0f1;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 5, 0, 0, 2);
+}
+
+.comment-item:hover {
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 10, 0, 0, 5);
+    -fx-border-color: #facc15;
+}
+
+.comment-header {
+    -fx-spacing: 12;
+    -fx-alignment: center-left;
+}
+
+.comment-author {
+    -fx-font-size: 15px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #2c3e50;
+}
+
+.comment-date {
+    -fx-font-size: 12px;
+    -fx-text-fill: #95a5a6;
+}
+
+.comment-content {
+    -fx-font-size: 14px;
+    -fx-text-fill: #2c3e50;
+    -fx-line-spacing: 1.6;
+    -fx-wrap-text: true;
+    -fx-padding: 8 0 0 0;
+}
+
+/* ============================================ */
+/* ACTIONS COMMENTAIRE                          */
+/* ============================================ */
+
+.comment-actions {
+    -fx-spacing: 10;
+    -fx-alignment: center-left;
+    -fx-padding: 15 0 0 0;
+    -fx-border-color: #ecf0f1;
+    -fx-border-width: 1 0 0 0;
+}
+
+.btn-like {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316);
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+    -fx-padding: 6 14;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 6, 0, 0, 2);
+}
+
+.btn-like:hover {
+    -fx-background-color: linear-gradient(to right, #f97316, #facc15);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 10, 0, 0, 4);
+    -fx-translate-y: -2;
+}
+
+.btn-like:pressed {
+    -fx-translate-y: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, 1);
+}
+
+.btn-like.liked {
+    -fx-background-color: linear-gradient(to right, #27ae60, #229954);
+    -fx-effect: dropshadow(gaussian, rgba(39, 174, 96, 0.3), 6, 0, 0, 2);
+}
+
+.btn-edit-comment {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316);
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+    -fx-padding: 6 16;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-min-width: 70;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 6, 0, 0, 2);
+}
+
+.btn-edit-comment:hover {
+    -fx-background-color: linear-gradient(to right, #f97316, #facc15);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 10, 0, 0, 4);
+    -fx-translate-y: -2;
+}
+
+.btn-edit-comment:pressed {
+    -fx-translate-y: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, 1);
+}
+
+.btn-delete-comment {
+    -fx-background-color: linear-gradient(to bottom, #e74c3c, #c0392b);
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+    -fx-padding: 6 16;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-min-width: 70;
+    -fx-effect: dropshadow(gaussian, rgba(231, 76, 60, 0.3), 6, 0, 0, 2);
+}
+
+.btn-delete-comment:hover {
+    -fx-background-color: linear-gradient(to bottom, #c0392b, #a93226);
+    -fx-effect: dropshadow(gaussian, rgba(231, 76, 60, 0.5), 10, 0, 0, 4);
+    -fx-translate-y: -2;
+}
+
+.btn-delete-comment:pressed {
+    -fx-translate-y: 1;
+    -fx-effect: dropshadow(gaussian, rgba(231, 76, 60, 0.2), 4, 0, 0, 1);
+}
+
+/* ============================================ */
+/* NOM D'UTILISATEUR CLIQUABLE                  */
+/* ============================================ */
+
+.comment-author {
+    -fx-font-size: 15px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #2c3e50;
+    -fx-cursor: default;
+}
+
+/* ✅ Style pour le nom cliquable */
+.clickable-author {
+    -fx-text-fill: #f97316;
+    -fx-cursor: hand;
+    -fx-underline: false;
+    -fx-font-weight: 700;
+}
+
+.clickable-author:hover {
+    -fx-text-fill: #facc15;
+    -fx-underline: true;
+}
+
+.clickable-author:pressed {
+    -fx-text-fill: #e67e22;
+}
+
+/* ============================================ */
+/* TOOLTIP PERSONNALISÉ                         */
+/* ============================================ */
+
+.tooltip {
+    -fx-background-color: #2c3e50;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-padding: 8 12;
+    -fx-background-radius: 6;
+}
+
+/* ============================================ */
+/* FORMULAIRE DE COMMENTAIRE                    */
+/* ============================================ */
+
+.comment-form {
+    -fx-background-color: #ffffff;
+    -fx-padding: 30;
+    -fx-spacing: 20;
+    -fx-border-color: #e1e8ed;
+    -fx-border-width: 1 0 0 0;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 10, 0, 0, 5);
+}
+
+.form-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #2c3e50;
+    -fx-font-family: "Poppins", sans-serif;
+}
+
+.comment-textarea {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #e1e8ed;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 15;
+    -fx-font-size: 14px;
+    -fx-pref-row-count: 5;
+    -fx-wrap-text: true;
+}
+
+.comment-textarea:focused {
+    -fx-border-color: #facc15;
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(250, 204, 21, 0.2), 8, 0, 0, 2);
+}
+
+.btn-submit {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316);
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: 700;
+    -fx-padding: 12 30;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-min-width: 180;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 8, 0, 0, 2);
+}
+
+.btn-submit:hover {
+    -fx-background-color: linear-gradient(to right, #f97316, #facc15);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 12, 0, 0, 4);
+    -fx-translate-y: -2;
+}
+
+.btn-submit:pressed {
+    -fx-translate-y: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, 1);
+}
+
+/* ============================================ */
+/* SCROLLBAR                                    */
+/* ============================================ */
+
+.scroll-pane > .viewport {
+    -fx-background-color: #ecf0f1;
+}
+
+.scroll-bar {
+    -fx-background-color: #ecf0f1;
+    -fx-pref-width: 12;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316);
+    -fx-background-radius: 6;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: linear-gradient(to right, #f97316, #facc15);
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+}
+
+/* ============================================ */
+/* CARD STYLE                                   */
+/* ============================================ */
+
+.card {
+    -fx-background-color: white;
+    -fx-padding: 20;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 10, 0, 0, 5);
+}
+
+/* ============================================ */
+/* INPUTS STYLE                                 */
+/* ============================================ */
+
+.text-field {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+/******************************** NOUVEAU *********************************************************/
+
+/* ============================================ */
+/* DESIGN MODERNE - POST DETAIL (HARMONISÉ)     */
+/* ============================================ */
+
+.root-pane {
+    -fx-background-color: #f5f7fa;
+    -fx-font-family: 'Segoe UI', 'Poppins', 'System', sans-serif;
+    -fx-font-size: 14px;
+}
+
+/* ============================================ */
+/* BARRE DE NAVIGATION                          */
+/* ============================================ */
+
+.nav-bar {
+    -fx-background-color: linear-gradient(to bottom, #1e293b, #0f172a);
+    -fx-padding: 20 30;
+    -fx-spacing: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 5);
+}
+
+.btn-back {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-padding: 10 20;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-border-color: #334155;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+}
+
+.btn-back:hover {
+    -fx-background-color: #334155;
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+}
+
+/* ============================================ */
+/* EN-TÊTE DU POST                              */
+/* ============================================ */
+
+.post-header {
+    -fx-background-color: #ffffff;
+    -fx-padding: 30;
+    -fx-spacing: 15;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 15, 0, 0, 5);
+}
+
+.post-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #0f172a;
+    -fx-font-family: "Poppins", sans-serif;
+    -fx-letter-spacing: 1px;
+}
+
+.post-meta {
+    -fx-spacing: 20;
+    -fx-alignment: center-left;
+}
+
+.author-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #64748b;
+    -fx-font-weight: 500;
+}
+
+.date-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #94a3a6;
+}
+
+.category-label {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-padding: 5 12;
+    -fx-background-radius: 25;
+}
+
+/* ============================================ */
+/* CONTENU DU POST                              */
+/* ============================================ */
+
+.post-content {
+    -fx-background-color: #ffffff;
+    -fx-padding: 30;
+    -fx-spacing: 20;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 15, 0, 0, 5);
+}
+
+.content-text {
+    -fx-font-size: 15px;
+    -fx-text-fill: #475569;
+    -fx-line-spacing: 1.8;
+    -fx-wrap-text: true;
+}
+
+/* ============================================ */
+/* STATS DU POST                                */
+/* ============================================ */
+
+.post-stats {
+    -fx-background-color: #ffffff;
+    -fx-padding: 20 30;
+    -fx-spacing: 30;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 15, 0, 0, 5);
+}
+
+.stat-item {
+    -fx-spacing: 8;
+    -fx-alignment: center;
+    -fx-padding: 10 20;
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 15;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 15;
+}
+
+.stat-icon {
+    -fx-font-size: 18px;
+    -fx-text-fill: #3b82f6;
+}
+
+.stat-value {
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #0f172a;
+}
+
+.stat-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748b;
+}
+
+/* ============================================ */
+/* SECTION COMMENTAIRES                         */
+/* ============================================ */
+
+.comments-section {
+    -fx-background-color: #ffffff;
+    -fx-padding: 30;
+    -fx-spacing: 25;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 15, 0, 0, 5);
+}
+
+.comments-header {
+    -fx-spacing: 12;
+    -fx-alignment: center-left;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 0 20 0;
+}
+
+.comments-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #0f172a;
+    -fx-font-family: "Poppins", sans-serif;
+}
+
+.comments-count {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #475569;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+    -fx-padding: 4 12;
+    -fx-background-radius: 30;
+}
+
+/* ============================================ */
+/* ITEM COMMENTAIRE                             */
+/* ============================================ */
+
+.comment-item {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 15;
+    -fx-padding: 22;
+    -fx-spacing: 15;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.02), 5, 0, 0, 2);
+}
+
+.comment-item:hover {
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.1), 15, 0, 0, 5);
+    -fx-border-color: #3b82f6;
+}
+
+.comment-header {
+    -fx-spacing: 12;
+    -fx-alignment: center-left;
+}
+
+.comment-author {
+    -fx-font-size: 15px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #0f172a;
+    -fx-cursor: default;
+}
+
+.comment-date {
+    -fx-font-size: 12px;
+    -fx-text-fill: #94a3b8;
+}
+
+.comment-content {
+    -fx-font-size: 14px;
+    -fx-text-fill: #475569;
+    -fx-line-spacing: 1.6;
+    -fx-wrap-text: true;
+    -fx-padding: 8 0 0 0;
+}
+
+/* ============================================ */
+/* NOM D'UTILISATEUR CLIQUABLE                  */
+/* ============================================ */
+
+.clickable-author {
+    -fx-text-fill: #3b82f6;
+    -fx-cursor: hand;
+    -fx-underline: false;
+    -fx-font-weight: 700;
+}
+
+.clickable-author:hover {
+    -fx-text-fill: #8b5cf6;
+    -fx-underline: true;
+}
+
+.clickable-author:pressed {
+    -fx-text-fill: #1e293b;
+}
+
+/* ============================================ */
+/* ACTIONS COMMENTAIRE                          */
+/* ============================================ */
+
+.comment-actions {
+    -fx-spacing: 10;
+    -fx-alignment: center-left;
+    -fx-padding: 15 0 0 0;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1 0 0 0;
+}
+
+.btn-like {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 6 14;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.3), 10, 0, 0, 0);
+}
+
+.btn-like:hover {
+    -fx-background-color: #2563eb;  /* Bleu plus foncé comme le bouton supprimer */
+    -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.4), 15, 0, 0, 0);
+    -fx-translate-y: -2;  /* Effet de soulèvement */
+}
+
+.btn-like:pressed {
+    -fx-translate-y: 1;
+    -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.2), 8, 0, 0, 0);
+}
+
+.btn-like.liked {
+    -fx-background-color: #10b981;
+    -fx-effect: dropshadow(gaussian, rgba(16,185,129,0.3), 10, 0, 0, 0);
+}
+
+.btn-like.liked:hover {
+    -fx-background-color: #059669;  /* Vert plus foncé pour le bouton liké */
+    -fx-effect: dropshadow(gaussian, rgba(5,150,105,0.4), 15, 0, 0, 0);
+    -fx-translate-y: -2;
+}
+
+.btn-edit-comment {
+    -fx-background-color: #8b5cf6;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 6 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-min-width: 70;
+    -fx-effect: dropshadow(gaussian, rgba(139,92,246,0.3), 10, 0, 0, 0);
+}
+
+.btn-edit-comment:hover {
+    -fx-background-color: #7c3aed;  /* Violet plus foncé comme le bouton supprimer */
+    -fx-effect: dropshadow(gaussian, rgba(124,58,237,0.4), 15, 0, 0, 0);
+    -fx-translate-y: -2;  /* Effet de soulèvement */
+}
+
+.btn-edit-comment:pressed {
+    -fx-translate-y: 1;
+    -fx-effect: dropshadow(gaussian, rgba(124,58,237,0.2), 8, 0, 0, 0);
+}
+
+.btn-delete-comment {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 6 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-min-width: 70;
+    -fx-effect: dropshadow(gaussian, rgba(239,68,68,0.3), 10, 0, 0, 0);
+}
+
+.btn-delete-comment:hover {
+    -fx-background-color: #dc2626;  /* Rouge plus foncé */
+    -fx-effect: dropshadow(gaussian, rgba(220,38,38,0.4), 15, 0, 0, 0);
+    -fx-translate-y: -2;  /* Effet de soulèvement */
+}
+
+.btn-delete-comment:pressed {
+    -fx-translate-y: 1;
+    -fx-effect: dropshadow(gaussian, rgba(220,38,38,0.2), 8, 0, 0, 0);
+}
+/* ============================================ */
+/* TOOLTIP PERSONNALISÉ                         */
+/* ============================================ */
+
+.tooltip {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-padding: 8 12;
+    -fx-background-radius: 8;
+}
+
+/* ============================================ */
+/* FORMULAIRE DE COMMENTAIRE                    */
+/* ============================================ */
+
+.comment-form {
+    -fx-background-color: #ffffff;
+    -fx-padding: 30;
+    -fx-spacing: 20;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1 0 0 0;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 15, 0, 0, 5);
+}
+
+.form-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #0f172a;
+    -fx-font-family: "Poppins", sans-serif;
+}
+
+.comment-textarea {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 15;
+    -fx-background-radius: 15;
+    -fx-padding: 15;
+    -fx-font-size: 14px;
+    -fx-pref-row-count: 5;
+    -fx-wrap-text: true;
+}
+
+.comment-textarea:focused {
+    -fx-border-color: #3b82f6;
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.1), 8, 0, 0, 0);
+}
+
+.btn-submit {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-padding: 12 30;
+    -fx-background-radius: 30;
+    -fx-cursor: hand;
+    -fx-min-width: 180;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.3), 15, 0, 0, 0);
+}
+
+.btn-submit:hover {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316);
+    -fx-effect: dropshadow(gaussian, rgba(249,115,22,0.3), 20, 0, 0, 0);
+}
+
+/* ============================================ */
+/* SCROLLBAR                                    */
+/* ============================================ */
+
+.scroll-pane > .viewport {
+    -fx-background-color: #f5f7fa;
+}
+
+.scroll-bar {
+    -fx-background-color: #f1f5f9;
+    -fx-pref-width: 12;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #94a3b8;
+    -fx-background-radius: 6;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #3b82f6;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+}
+
+/* ============================================ */
+/* CARD STYLE                                   */
+/* ============================================ */
+
+.card {
+    -fx-background-color: white;
+    -fx-padding: 20;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 15, 0, 0, 5);
+}
+
+/* ============================================ */
+/* INPUTS STYLE                                 */
+/* ============================================ */
+
+.text-field {
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+}

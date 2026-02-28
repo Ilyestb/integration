@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.ReclamationController"
+            prefHeight="650" prefWidth="1300"
+            minHeight="550" minWidth="1000"
+            stylesheets="@/styles/Reclamation.css"
+            styleClass="reclamations-container">
+
+    <top>
+        <VBox spacing="15" styleClass="reclamations-header">
+            <padding>
+                <Insets top="20" right="25" bottom="10" left="25"/>
+            </padding>
+
+            <!-- Titre et compteur -->
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label text="📋 Mes Réclamations" styleClass="page-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="totalLabel" styleClass="count-badge" text="Total: 0 réclamation(s)" />
+            </HBox>
+
+            <!-- Barre de recherche et bouton d'ajout -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Rechercher une réclamation..."
+                           HBox.hgrow="ALWAYS" styleClass="search-field">
+                    <padding>
+                        <Insets left="35" right="15" top="10" bottom="10"/>
+                    </padding>
+                </TextField>
+
+                <Button fx:id="ajouterBtn" text="+ Nouvelle réclamation"
+                        styleClass="primary-button" onAction="#handleAjouter"/>
+
+                <Button fx:id="refreshBtn" text="⟳ Actualiser"
+                        styleClass="menu-btn-modern" onAction="#handleRefresh"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="reclamations-scroll">
+            <GridPane fx:id="reclamationsGrid" hgap="20" vgap="20" styleClass="reclamations-grid">
+                <padding>
+                    <Insets top="15" right="25" bottom="25" left="25"/>
+                </padding>
+            </GridPane>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

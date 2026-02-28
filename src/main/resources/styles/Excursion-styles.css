@@ -1,0 +1,553 @@
+/* =========================================================
+   1️⃣ GLOBAL
+========================================================= */
+.root {
+    -fx-background-color: #f5f7fa;
+    -fx-font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* =========================================================
+   2️⃣ HEADER
+========================================================= */
+.header {
+    -fx-background-color: linear-gradient(to right, #2c3e50, #3498db);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 5);
+
+}
+
+.header-title {
+    -fx-text-fill: white;
+    -fx-font-family: 'Roboto', 'Segoe UI', sans-serif;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+/* =========================================================
+   3️⃣ TITRES & TEXTES
+========================================================= */
+.section-title {
+    -fx-text-fill: #2c3e50;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 0 0 0;
+}
+
+.preview-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+/* =========================================================
+   4️⃣ CARTES EXCURSION
+========================================================= */
+.excursion-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 3);
+    -fx-padding: 15;
+    -fx-min-width: 280;
+    -fx-max-width: 280;
+    -fx-min-height: 350;
+    -fx-scale-x: 1;
+    -fx-scale-y: 1;
+}
+
+.excursion-card:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(52,152,219,0.3), 15, 0, 0, 5);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+
+
+/* Image */
+.card-image {
+    -fx-background-radius: 12;
+    -fx-fit-width: 250;
+    -fx-fit-height: 150;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8,0,0,2);
+}
+
+/* Titre - Style carte */
+.card-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #1f2c3a;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: center;
+    -fx-background-color: #f8fafd;
+    -fx-background-radius: 10;
+    -fx-padding: 8 10;
+    -fx-border-color: #e0e7ef;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.03), 4, 0, 0, 2);
+    -fx-max-width: 260;
+}
+
+/* Lieu - Style carte */
+.card-lieu {
+    -fx-font-size: 14px;
+    -fx-text-fill: #3498db;
+    -fx-font-style: italic;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: center;
+    -fx-background-color: #f8fafd;
+    -fx-background-radius: 10;
+    -fx-padding: 3 3;
+    -fx-border-color: #e0e7ef;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.03), 4, 0, 0, 2);
+    -fx-max-width: 260;
+}
+
+/* Prix - MÊME STYLE QUE DESCRIPTION */
+.card-prix {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #27ae60;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: center;
+    -fx-background-color: #f8fafd;
+    -fx-background-radius: 10;
+    -fx-padding: 6 10;
+    -fx-border-color: #e0e7ef;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.03), 4, 0, 0, 2);
+    -fx-max-width: 260;
+}
+
+/* Durée - MÊME STYLE QUE DESCRIPTION */
+.card-duree {
+    -fx-font-size: 14px;
+    -fx-text-fill: #e67e22;
+    -fx-font-weight: 700;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: center;
+    -fx-background-color: #f8fafd;
+    -fx-background-radius: 10;
+    -fx-padding: 6 10;
+    -fx-border-color: #e0e7ef;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.03), 4, 0, 0, 2);
+    -fx-max-width: 260;
+}
+
+/* Description - Style carte (inchangé) */
+.card-description {
+    -fx-font-size: 13px;
+    -fx-text-fill: #3498db;
+    -fx-wrap-text: true;
+    -fx-line-spacing: 2;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: center;
+    -fx-background-color: #f8fafd;
+    -fx-background-radius: 10;
+    -fx-padding: 5 5;
+    -fx-border-color: #e0e7ef;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-border-style: dashed;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.03), 4, 0, 0, 2);
+    -fx-max-width: 260;
+    -fx-min-height: 40;
+}
+
+/* Date - Style carte */
+.card-date {
+    -fx-font-size: 14px;
+    -fx-text-fill: #3498db;
+    -fx-font-style: italic;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: center;
+    -fx-background-color: #f8fafd;
+    -fx-background-radius: 5;
+    -fx-padding: 3 3;
+    -fx-border-color: #e0e7ef;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.03), 4, 0, 0, 2);
+    -fx-max-width: 260;
+}
+
+/* Guide - Style carte */
+.card-guide {
+    -fx-font-size: 14px;
+    -fx-text-fill: #3498db;
+    -fx-font-style: italic;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: center;
+    -fx-background-color: #f8fafd;
+    -fx-background-radius: 5;
+    -fx-padding: 3 3;
+    -fx-border-color: #e0e7ef;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.03), 4, 0, 0, 2);
+    -fx-max-width: 260;
+}
+
+/* =========================================================
+   EFFETS DE SURVOL UNIFIÉS
+========================================================= */
+.card-title:hover, .card-lieu:hover, .card-date:hover, .card-guide:hover {
+    -fx-background-color: #f0f7ff;
+    -fx-border-color: #bdd3e8;
+    -fx-effect: dropshadow(gaussian, rgba(52, 152, 219, 0.1), 8, 0, 0, 3);
+    -fx-translate-y: -1;
+}
+
+/* Survol pour prix, durée et description - MÊME EFFET */
+.card-prix:hover, .card-duree:hover, .card-description:hover {
+    -fx-background-color: #f0f7ff;
+    -fx-border-color: #bdd3e8;
+    -fx-border-style: solid;        /* La bordure devient solide au survol */
+    -fx-effect: dropshadow(gaussian, rgba(52, 152, 219, 0.1), 8, 0, 0, 3);
+    -fx-translate-y: -1;
+}
+
+/* =========================================================
+   CONTENEUR PRINCIPAL DE LA CARTE
+========================================================= */
+.card-container {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 15;
+    -fx-spacing: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 8, 0, 0, 4);
+    -fx-border-color: #ecf0f1;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-min-width: 280;
+    -fx-max-width: 280;
+    -fx-alignment: TOP_CENTER;
+}
+
+.card-container:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 12, 0, 0, 6);
+    -fx-border-color: #d4af37;
+}
+
+/* =========================================================
+   POUR CENTRER TOUS LES ÉLÉMENTS DANS LEUR CONTENEUR
+========================================================= */
+.card-container > * {
+    -fx-alignment: CENTER;
+    -fx-text-alignment: center;
+}
+
+
+
+/* =========================================================
+   5️⃣ FORMULAIRE
+========================================================= */
+.form-panel {
+    -fx-background-color: #ffffff;
+    -fx-padding: 20;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);
+}
+
+.form-title-box {
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 10;
+    -fx-padding: 5 0;
+}
+
+.form-title-icon {
+    -fx-font-size: 24px;
+    -fx-text-fill: #3498db;
+}
+
+.form-title-text,
+.form-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.form-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #34495e;
+}
+
+.form-field {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #ced4da;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 5 10;
+}
+
+.form-field:focused {
+    -fx-border-color: #3498db;
+    -fx-background-color: #ffffff;
+}
+
+/* =========================================================
+   6️⃣ BOUTONS (BASE)
+========================================================= */
+.button {
+    -fx-background-radius: 6;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-font-family: 'Segoe UI', 'Roboto', sans-serif;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 5, 0, 0, 2);
+    -fx-padding: 8 16;
+    -fx-border-width: 0;
+    -fx-text-fill: white;
+}
+
+.button:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 8, 0, 0, 4);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.button:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 3, 0, 0, 1);
+}
+
+/* =========================================================
+   7️⃣ VARIANTS BOUTONS
+========================================================= */
+
+/* Bouton principal personnalisé */
+.btn-primary {
+    -fx-background-color:#3498db;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+}
+
+.btn-primary:hover {
+    -fx-background-color:#e67e22;
+    -fx-text-fill: white; /* meilleure lisibilité sur bleu clair */
+}
+
+.btn-primary:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+
+/* Refresh */
+.refresh-button {
+    -fx-background-color: rgba(255,255,255,0.2);
+    -fx-border-color: white;
+    -fx-border-width: 1;
+    -fx-text-fill: white;
+}
+
+.refresh-button:hover {
+    -fx-background-color: rgba(255,255,255,0.3);
+}
+
+/* parcourir */
+.browse-button {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+}
+
+.browse-button:hover {
+    -fx-background-color: #2980b9;
+}
+
+/* =========================================================
+   8️⃣ SCROLL & LAYOUT
+========================================================= */
+.content-scroll,
+.content-scroll > .viewport,
+.form-scroll .viewport,
+.flow-pane {
+    -fx-background-color: transparent;
+}
+
+/* =========================================================
+   9️⃣ DIVERS
+========================================================= */
+.image-preview {
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+.no-data-message {
+    -fx-font-size: 16px;
+    -fx-text-fill: #95a5a6;
+    -fx-font-style: italic;
+    -fx-alignment: center;
+    -fx-padding: 50;
+}
+
+.separator {
+    -fx-padding: 5 0 5 0;
+}
+
+.separator:horizontal .line {
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 0.5;
+}
+
+.button-icon {
+    -fx-font-size: 14px;
+    -fx-padding: 0 5 0 0;
+}
+
+.date-picker {
+    -fx-background-color: #f8f9fa;
+}
+
+.date-picker > .text-field {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 5 0 0 5;
+}
+
+.date-picker > .arrow-button {
+    -fx-background-color: #3498db;
+    -fx-background-radius: 0 5 5 0;
+}
+
+.date-picker > .arrow-button:hover {
+    -fx-background-color: #2980b9;
+}
+
+.guide-badge {
+    -fx-background-color: #3498db20;
+    -fx-background-radius: 12;
+    -fx-padding: 2 8;
+    -fx-font-size: 11px;
+    -fx-text-fill: #2980b9;
+}
+/* Bouton delete*/
+.guide-actions-minimal {
+    -fx-alignment: CENTER;
+    -fx-spacing: 8;
+    -fx-padding: 8 0 0 0;
+}
+
+.guide-btn-minimal {
+    -fx-background-color: #fff5f5;
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 13px;
+    -fx-padding: 4 8;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+    -fx-effect: none;
+}
+
+.guide-btn-minimal.delete:hover {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: #fff5f5;
+}
+
+/* Classe bouton Modifier */
+.guide-btn-minimal-edit {
+    -fx-background-color: #dbe9f1;  /* Bleu clair */
+    -fx-text-fill: #2980b9;
+    -fx-font-size: 13px;
+    -fx-padding: 4 8;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+    -fx-effect: none;
+}
+
+/* Hover */
+.guide-btn-minimal-edit.edit:hover {
+    -fx-background-color: #2980b9;
+    -fx-text-fill: #dbe9f1;
+}
+
+
+/* ===============================
+   🎨 GUIDE DROPDOWN DESIGN PRO
+================================ */
+
+.guide-item-container {
+    -fx-background-color: #f8fafd;
+    -fx-background-radius: 10;
+    -fx-padding: 8 10;
+    -fx-border-color: #e0e7ef;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+}
+
+/* Nom */
+.guide-item-nom {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2c3a;
+}
+
+/* Langue + expérience */
+.guide-item-info {
+    -fx-font-size: 13px;
+    -fx-text-fill: #3498db;
+}
+
+/* Contact */
+.guide-item-contact {
+    -fx-font-size: 12px;
+    -fx-text-fill: #7f8c8d;
+}
+
+/* Disponible */
+.guide-item-dispo-ok {
+    -fx-font-size: 12px;
+    -fx-text-fill: #27ae60;
+    -fx-font-weight: bold;
+}
+
+/* Indisponible */
+.guide-item-dispo-no {
+    -fx-font-size: 12px;
+    -fx-text-fill: #e74c3c;
+    -fx-font-weight: bold;
+}
+
+/* Élément sélectionné (zone principale) */
+.guide-selected-item {
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+
+/* ✅ Dropdown (ComboBox popup) : hauteur + scroll + style */
+.guide-combo .list-view {
+    -fx-max-height: 260;            /* hauteur popup max */
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e0e7ef;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 15, 0, 0, 6);
+}
+
+/* ✅ Scrollbar */
+.guide-combo .list-view .scroll-bar:vertical {
+    -fx-pref-width: 10;
+    -fx-background-color: transparent;
+}
+
+.guide-combo .list-view .scroll-bar:vertical .track {
+    -fx-background-color: #eef3f8;
+    -fx-background-radius: 10;
+}
+
+.guide-combo .list-view .scroll-bar:vertical .thumb {
+    -fx-background-color: #c7d2de;
+    -fx-background-radius: 10;
+}
+
+.guide-combo .list-view .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #aebccc;
+}

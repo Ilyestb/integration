@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
+
+
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.DashboardFront_OfficeController"
+            prefHeight="785" prefWidth="1545"
+            minHeight="550" minWidth="1000"
+            stylesheets="@/styles/Dashboard_Front.css"
+            styleClass="root-pane">
+
+
+
+
+    <!-- =============== SIDEBAR =============== -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="250" spacing="15">
+            <padding>
+                <Insets top="30" right="15" bottom="20" left="15"/>
+            </padding>
+
+            <!-- Profile Section -->
+            <StackPane styleClass="profile-container" alignment="CENTER">
+                <Circle radius="45" styleClass="profile-circle"/>
+                <Circle radius="42" styleClass="profile-inner-circle"/>
+                <Label text="👤" styleClass="profile-emoji"/>
+            </StackPane>
+
+            <!-- LIGNE 34 - CORRIGÉE -->
+            <Label text="Nom du Client" styleClass="welcome-label" alignment="CENTER" maxWidth="Infinity"/>
+
+            <!-- <Label text="Membre Premium" styleClass="role-label" alignment="CENTER" maxWidth="Infinity"/> -->
+
+            <Separator styleClass="sidebar-separator"/>
+
+            <!-- Menu -->
+            <VBox spacing="5" VBox.vgrow="ALWAYS">
+                <Button fx:id="btnDashboard" text="🏠 Tableau de bord" styleClass="menu-button" maxWidth="Infinity" onAction="#showDashboard"/>
+                <Button fx:id="btnExcursions" text="🗺 Excursions" styleClass="menu-button" maxWidth="Infinity" onAction="#showExcursions"/>
+                <Button fx:id="btnForum" text="💬 Forum" styleClass="menu-button" maxWidth="Infinity" onAction="#showForum"/>
+                <Button fx:id="btnReclamations" text="📋 Réclamations" styleClass="menu-button" maxWidth="Infinity" onAction="#showReclamations"/>
+
+
+
+            </VBox>
+
+            <!-- Logout -->
+            <Button fx:id="btnLogout" text="🚪 Déconnexion" styleClass="logout-button" maxWidth="Infinity" onAction="#logout"/>
+        </VBox>
+    </left>
+
+    <!-- =============== CONTENU PRINCIPAL =============== -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area">
+            <fx:include source="ExcursionsFront.fxml"/>
+        </StackPane>
+    </center>
+
+    <!-- =============== TOP BAR =============== -->
+    <top>
+        <HBox styleClass="header" alignment="CENTER_RIGHT" spacing="15">
+            <padding>
+                <Insets right="25" left="25"/>
+            </padding>
+
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="Espace Client" styleClass="top-bar-title"/>
+
+        </HBox>
+    </top>
+
+</BorderPane>

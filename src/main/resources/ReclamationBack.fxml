@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.ReclamationBackController"
+            stylesheets="@/styles/ReclamationBack.css">
+
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <!-- HEADER -->
+    <top>
+        <VBox spacing="15">
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label text="📋 Gestion des Réclamations" styleClass="header-title">
+                    <font>
+                        <Font size="24" name="System Bold"/>
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="⟳ Actualiser" styleClass="refresh-btn" onAction="#handleRefresh">
+                    <graphic>
+                        <Label text="🔄" styleClass="btn-icon"/>
+                    </graphic>
+                </Button>
+            </HBox>
+
+            <!-- STATS -->
+            <HBox spacing="15" styleClass="stats-container">
+                <VBox styleClass="stat-card" prefWidth="200" spacing="5">
+                    <Label text="Total" styleClass="stat-label"/>
+                    <Label fx:id="totalLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="stat-card" prefWidth="200" spacing="5">
+                    <Label text="En cours" styleClass="stat-label"/>
+                    <Label fx:id="enCoursLabel" text="0" styleClass="stat-value-warning"/>
+                </VBox>
+                <VBox styleClass="stat-card" prefWidth="200" spacing="5">
+                    <Label text="Traitée" styleClass="stat-label"/>
+                    <Label fx:id="traiteeLabel" text="0" styleClass="stat-value-success"/>
+                </VBox>
+                <VBox styleClass="stat-card" prefWidth="200" spacing="5">
+                    <Label text="Rejetée" styleClass="stat-label"/>
+                    <Label fx:id="rejeteeLabel" text="0" styleClass="stat-value-error"/>
+                </VBox>
+            </HBox>
+
+            <!-- FILTERS -->
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="filters-bar">
+                <Label text="Filtrer par:" styleClass="filter-label"/>
+                <ComboBox fx:id="typeFilter" promptText="Type" prefWidth="150"/>
+                <ComboBox fx:id="statutFilter" promptText="Statut" prefWidth="150"/>
+                <DatePicker fx:id="dateDebutFilter" promptText="Date début" styleClass="date-picker"/>
+                <DatePicker fx:id="dateFinFilter" promptText="Date fin" styleClass="date-picker"/>
+                <Button text="Appliquer" styleClass="apply-filter-btn" onAction="#handleApplyFilters"/>
+                <Button text="Réinitialiser" styleClass="reset-filter-btn" onAction="#handleResetFilters"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CENTER -->
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="content-scroll">
+            <VBox spacing="20">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+
+                <FlowPane fx:id="reclamationsGrid" hgap="15" vgap="15" styleClass="cards-grid"/>
+
+                <VBox fx:id="noResultsBox" alignment="CENTER" spacing="10" visible="false" managed="false">
+                    <Label text="📭" styleClass="empty-icon"/>
+                    <Label text="Aucune réclamation trouvée" styleClass="empty-message"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- RIGHT DETAILS -->
+    <right>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="AS_NEEDED"
+                    styleClass="details-scroll">
+
+            <VBox styleClass="details-panel" prefWidth="380" spacing="15" maxWidth="Infinity">
+                <Label text="Détails de la réclamation" styleClass="details-title"/>
+
+                <StackPane styleClass="details-content">
+
+                    <!-- EMPTY -->
+                    <VBox fx:id="emptyDetailsBox" alignment="CENTER" spacing="10">
+                        <Label text="👆" styleClass="select-icon"/>
+                        <Label text="Sélectionnez une réclamation" styleClass="select-message"/>
+                    </VBox>
+
+                    <!-- DETAILS -->
+                    <VBox fx:id="detailsBox" spacing="15" visible="false" managed="false" maxWidth="Infinity">
+
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label fx:id="detailStatutBadge" styleClass="status-badge"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="detailDate" styleClass="detail-date"/>
+                        </HBox>
+
+                        <VBox spacing="5">
+                            <Label text="Sujet" styleClass="detail-label"/>
+                            <Label fx:id="detailSujet" styleClass="detail-value" wrapText="true" maxWidth="Infinity"/>
+                        </VBox>
+
+                        <HBox spacing="15">
+                            <VBox spacing="5" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                                <Label text="Type" styleClass="detail-label"/>
+                                <Label fx:id="detailType" styleClass="detail-value"/>
+                            </VBox>
+                            <VBox spacing="5" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                                <Label text="Utilisateur" styleClass="detail-label"/>
+                                <Label fx:id="detailUser" styleClass="detail-value"/>
+                            </VBox>
+                        </HBox>
+
+                        <VBox spacing="5" maxWidth="Infinity">
+                            <Label text="Description" styleClass="detail-label"/>
+                            <TextArea fx:id="detailDescription"
+                                      editable="false"
+                                      wrapText="true"
+                                      prefRowCount="3"
+                                      maxWidth="Infinity"/>
+                        </VBox>
+
+                        <Separator/>
+
+                        <VBox spacing="10" maxWidth="Infinity">
+                            <Label text="Réponse administrative" styleClass="detail-label"/>
+
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="Statut:" styleClass="field-label"/>
+                                <ComboBox fx:id="statutComboBox" prefWidth="200" styleClass="status-combo"/>
+                            </HBox>
+
+                            <TextArea fx:id="reponseTextArea"
+                                      promptText="Écrivez votre réponse..."
+                                      wrapText="true"
+                                      prefRowCount="4"
+                                      styleClass="response-area"
+                                      maxWidth="Infinity"/>
+
+                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                <Button text="Annuler" styleClass="cancel-btn" onAction="#handleClearResponse"/>
+                                <Button text="📨 Envoyer la réponse" styleClass="send-btn" onAction="#handleEnvoyer"/>
+                            </HBox>
+
+                            <Label fx:id="messageLabel" styleClass="message-label"/>
+                        </VBox>
+
+                    </VBox>
+                </StackPane>
+            </VBox>
+
+        </ScrollPane>
+    </right>
+
+</BorderPane>

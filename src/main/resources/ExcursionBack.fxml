@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.ExcursionBackController"
+            stylesheets="@styles/Excursion-styles.css"
+            styleClass="root"
+            prefWidth="1300"
+            prefHeight="650"
+            minWidth="1000"
+            minHeight="550">
+
+    <!-- ===================== HEADER ===================== -->
+    <top>
+        <VBox spacing="15" styleClass="header">
+            <Label text="Gestion des Excursions" styleClass="header-title">
+                <font>
+                    <Font name="Roboto" size="22"/>
+                </font>
+            </Label>
+
+            <HBox spacing="20" alignment="CENTER_RIGHT">
+
+                <!-- ✅ Nouveau bouton -->
+                <Button text="➕ Ajouter Excursion"
+                        onAction="#afficherFormulaire"
+                        styleClass="refresh-button"/>
+
+                <Button fx:id="btnCharger"
+                        text="Rafraîchir"
+                        onAction="#chargerExcursions"
+                        styleClass="refresh-button">
+                    <graphic>
+                        <Label text="⟳" styleClass="button-icon"/>
+                    </graphic>
+                </Button>
+            </HBox>
+
+            <padding>
+                <Insets top="20" right="30" bottom="10" left="30"/>
+            </padding>
+        </VBox>
+    </top>
+
+    <!-- ===================== LISTE DES EXCURSIONS ===================== -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="content-scroll">
+            <VBox spacing="20">
+
+                <Label text="Liste des excursions" styleClass="section-title">
+                    <VBox.margin>
+                        <Insets left="20"/>
+                    </VBox.margin>
+                </Label>
+
+                <FlowPane fx:id="excursionsContainer"
+                          hgap="20"
+                          vgap="20"
+                          alignment="TOP_LEFT"
+                          prefWrapLength="1000">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                </FlowPane>
+
+                <Label fx:id="lblNoExcursions"
+                       text="Aucune excursion disponible"
+                       styleClass="no-data-message"
+                       visible="false"
+                       managed="false">
+                    <VBox.margin>
+                        <Insets left="20"/>
+                    </VBox.margin>
+                </Label>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- ===================== FORMULAIRE (CACHÉ AU DÉMARRAGE) ===================== -->
+    <right>
+        <ScrollPane fx:id="formScroll"
+                    fitToWidth="true"
+                    vbarPolicy="AS_NEEDED"
+                    hbarPolicy="NEVER"
+                    styleClass="form-scroll"
+                    visible="false"
+                    managed="false">
+
+            <VBox spacing="20"
+                  fx:id="formPanel"
+                  styleClass="form-panel"
+                  prefWidth="350">
+
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <!-- Titre -->
+                <HBox spacing="10"
+                      alignment="CENTER_LEFT"
+                      styleClass="form-title-box">
+
+                    <Label text="🔍" styleClass="form-title-icon"/>
+                    <Label text="Détails de l'Excursion"
+                           styleClass="form-title-text"/>
+                </HBox>
+
+                <Separator/>
+
+                <!-- Champs -->
+                <GridPane hgap="10" vgap="12">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="30"/>
+                        <ColumnConstraints percentWidth="70"/>
+                    </columnConstraints>
+
+                    <Label text="Nom :" GridPane.rowIndex="0" styleClass="form-label"/>
+                    <TextField fx:id="tfNom" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="form-field"/>
+
+                    <Label text="Lieu :" GridPane.rowIndex="1" styleClass="form-label"/>
+                    <TextField fx:id="tfLieu" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="form-field"/>
+
+                    <Label text="Durée (h) :" GridPane.rowIndex="2" styleClass="form-label"/>
+                    <TextField fx:id="tfDuree" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="form-field"/>
+
+                    <Label text="Prix (DT) :" GridPane.rowIndex="3" styleClass="form-label"/>
+                    <TextField fx:id="tfPrix" GridPane.rowIndex="3" GridPane.columnIndex="1" styleClass="form-field"/>
+
+                    <Label text="Description :" GridPane.rowIndex="4" styleClass="form-label"/>
+                    <TextArea fx:id="tfDescription"
+                              GridPane.rowIndex="4"
+                              GridPane.columnIndex="1"
+                              wrapText="true"
+                              prefRowCount="3"
+                              styleClass="form-field"/>
+
+                    <Label text="Guide :" GridPane.rowIndex="5" styleClass="form-label"/>
+                    <ComboBox fx:id="cbGuide"
+                              GridPane.rowIndex="5"
+                              GridPane.columnIndex="1"
+                              promptText="Sélectionner un guide"
+                              styleClass="form-field,guide-combo"/>
+
+                    <Label text="Date début :" GridPane.rowIndex="6" styleClass="form-label"/>
+                    <DatePicker fx:id="dpDateDebut"
+                                GridPane.rowIndex="6"
+                                GridPane.columnIndex="1"
+                                styleClass="form-field"/>
+
+                    <Label text="Image :" GridPane.rowIndex="7" styleClass="form-label"/>
+
+                    <VBox spacing="10" GridPane.rowIndex="7" GridPane.columnIndex="1">
+
+                        <TextField fx:id="tfImage"
+                                   promptText="Parcourir img OU prompt"
+                                   styleClass="form-field"/>
+
+                        <HBox alignment="CENTER" spacing="10">
+                            <Button text="🎨 Générer"
+                                    onAction="#genererImageDepuisPrompt"
+                                    styleClass="browse-button"/>
+
+                            <Button text="Parcourir"
+                                    onAction="#choisirImage"
+                                    styleClass="browse-button"/>
+
+                            <ProgressIndicator fx:id="piGen"
+                                               visible="false"
+                                               managed="false"
+                                               prefWidth="18"
+                                               prefHeight="18"/>
+                        </HBox>
+
+                    </VBox>
+
+                </GridPane>
+
+                <Separator/>
+
+                <VBox spacing="12" alignment="CENTER">
+                    <Button fx:id="btnAjouter"
+                            text="➕ Ajouter"
+                            onAction="#ajouterOuModifierExcursion"
+                            styleClass="btn-primary"
+                            prefWidth="260"/>
+
+                    <Button fx:id="btnAnnuler"
+                            text="↩️ Annuler"
+                            onAction="#annulerModification"
+                            styleClass="btn-primary"
+                            prefWidth="260"/>
+                </VBox>
+
+                <!-- Preview -->
+                <VBox spacing="10"
+                      fx:id="previewContainer"
+                      visible="false"
+                      managed="false">
+
+                    <Separator/>
+                    <Label text="Aperçu de l'image :" styleClass="preview-label"/>
+
+                    <ImageView fx:id="imagePreview"
+                               fitHeight="100"
+                               fitWidth="150"
+                               preserveRatio="true"
+                               styleClass="image-preview"/>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </right>
+
+</BorderPane>

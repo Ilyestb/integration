@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.SendMessageController"
+      spacing="15" styleClass="discussion-container">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Barre de navigation -->
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="nav-bar">
+        <Button text="← Retour au Forum" onAction="#showForum" styleClass="btn-back"/>
+        <Label text="Nouveau Message Privé" styleClass="page-title"/>
+    </HBox>
+
+    <!-- Formulaire -->
+    <VBox spacing="12" styleClass="message-form">
+
+        <!-- ✅ Email de l'expéditeur (MODIFIABLE) -->
+        <VBox spacing="5">
+            <Label text="Votre email (expéditeur):" styleClass="form-label"/>
+            <TextField fx:id="senderEmail" promptText="ex: votre@email.com" styleClass="input-field"/>
+        </VBox>
+
+        <!-- ✅ Email du destinataire (MODIFIABLE) -->
+        <VBox spacing="5">
+            <Label text="Email du destinataire:" styleClass="form-label"/>
+            <TextField fx:id="receiverEmail" promptText="ex: destinataire@email.com" styleClass="input-field"/>
+        </VBox>
+
+        <!-- Sujet (optionnel) -->
+        <VBox spacing="5">
+            <Label text="Sujet (optionnel):" styleClass="form-label"/>
+            <TextField fx:id="subject" promptText="Sujet du message" styleClass="input-field"/>
+        </VBox>
+
+        <!-- Message -->
+        <VBox spacing="5">
+            <Label text="Message:" styleClass="form-label"/>
+            <TextArea fx:id="messageContent" prefHeight="150"
+                      promptText="Écrivez votre message ici..." styleClass="input-area"/>
+        </VBox>
+
+        <!-- Bouton Envoyer -->
+        <Button text="📤 Envoyer le message" onAction="#sendMessage"
+                styleClass="btn-send" maxWidth="200"/>
+
+    </VBox>
+
+</VBox>

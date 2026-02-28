@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.web.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.MapEventController"
+            prefWidth="1100" prefHeight="720"
+            stylesheets="@/styles/main.css"
+            style="-fx-background-color: #f5f7fa;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16"
+              style="-fx-padding: 16 28; -fx-background-color: linear-gradient(to right, #2c3e50, #3498db);
+                     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 8, 0, 0, 4);">
+            <Button text="← Retour" onAction="#handleBack"
+                    style="-fx-background-color: rgba(255,255,255,0.2); -fx-text-fill: white;
+                           -fx-font-size: 13px; -fx-cursor: hand; -fx-padding: 7 14;
+                           -fx-border-color: rgba(255,255,255,0.4); -fx-border-radius: 6; -fx-background-radius: 6;"/>
+            <VBox>
+                <Label text="✦ Carte des Événements"
+                       style="-fx-font-size: 19px; -fx-font-weight: 700; -fx-text-fill: white;"/>
+                <Label text="Visualisation OpenStreetMap · épingles en temps réel"
+                       style="-fx-font-size: 11px; -fx-text-fill: rgba(255,255,255,0.7);"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Légende -->
+            <HBox spacing="16" alignment="CENTER">
+                <HBox spacing="6" alignment="CENTER">
+                    <Label text="●" style="-fx-text-fill: #27ae60; -fx-font-size: 16px;"/>
+                    <Label text="Actif" style="-fx-text-fill: rgba(255,255,255,0.8); -fx-font-size: 12px;"/>
+                </HBox>
+                <HBox spacing="6" alignment="CENTER">
+                    <Label text="●" style="-fx-text-fill: #e74c3c; -fx-font-size: 16px;"/>
+                    <Label text="Inactif" style="-fx-text-fill: rgba(255,255,255,0.8); -fx-font-size: 12px;"/>
+                </HBox>
+                <HBox spacing="6" alignment="CENTER">
+                    <Label text="●" style="-fx-text-fill: #3498db; -fx-font-size: 16px;"/>
+                    <Label text="Autre" style="-fx-text-fill: rgba(255,255,255,0.8); -fx-font-size: 12px;"/>
+                </HBox>
+            </HBox>
+        </HBox>
+    </top>
+
+    <center>
+        <WebView fx:id="mapWebView"/>
+    </center>
+</BorderPane>

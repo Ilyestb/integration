@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.UtilisateursBackController"
+            stylesheets="@styles/Utilisateur-style.css"
+            prefHeight="650" prefWidth="1300"
+            minHeight="550" minWidth="1000"
+            styleClass="root">
+
+    <!-- ===================== TOP : HEADER ===================== -->
+    <top>
+        <VBox spacing="15" styleClass="header">
+            <Label text="Gestion des Utilisateurs" styleClass="header-title">
+                <font><Font name="Roboto" size="24"/></font>
+            </Label>
+
+            <HBox spacing="20" alignment="CENTER_RIGHT">
+                <!-- Barre de recherche -->
+                <TextField fx:id="searchField" promptText="Rechercher par nom, prénom, email..."
+                           styleClass="search-field" HBox.hgrow="ALWAYS" prefWidth="300"/>
+
+                <!-- Filtre par rôle -->
+                <ComboBox fx:id="roleFilterComboBox" promptText="Filtrer par rôle"
+                          styleClass="filter-combo" prefWidth="150"/>
+
+                <!-- Bouton Rafraîchir -->
+                <Button fx:id="refreshBtn" text="Rafraîchir" onAction="#handleRefresh"
+                        styleClass="refresh-button"/>
+            </HBox>
+
+            <padding>
+                <Insets top="20" right="30" bottom="10" left="30"/>
+            </padding>
+        </VBox>
+    </top>
+
+    <!-- ===================== CENTER : TABLEAU ===================== -->
+    <center>
+        <VBox spacing="20" styleClass="table-container">
+            <Label text="📋 Liste des Utilisateurs" styleClass="section-title">
+                <VBox.margin>
+                    <Insets left="20" top="10"/>
+                </VBox.margin>
+            </Label>
+
+            <TableView fx:id="usersTable" styleClass="users-table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="nomColumn" text="Nom" prefWidth="130"/>
+                    <TableColumn fx:id="prenomColumn" text="Prénom" prefWidth="130"/>
+                    <TableColumn fx:id="emailColumn" text="Email" prefWidth="200"/>
+                    <TableColumn fx:id="telephoneColumn" text="Téléphone" prefWidth="130"/>
+                    <!--<TableColumn fx:id="dateInscriptionColumn" text="Date d'inscription" prefWidth="140"/>-->
+                    <TableColumn fx:id="roleColumn" text="Rôle" prefWidth="100"/>
+                    <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="100"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+            </TableView>
+
+            <!-- Message aucun utilisateur -->
+            <Label fx:id="lblNoUsers" text="Aucun utilisateur disponible"
+                   styleClass="no-data-message" visible="false" managed="false"/>
+
+            <padding>
+                <Insets top="10" right="20" bottom="20" left="20"/>
+            </padding>
+        </VBox>
+    </center>
+
+    <!-- ===================== BOTTOM : FOOTER ===================== -->
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" styleClass="footer">
+            <Label fx:id="totalLabel" text="Total: 0 utilisateur(s)" styleClass="total-label"/>
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20"/>
+            </padding>
+        </HBox>
+    </bottom>
+
+</BorderPane>

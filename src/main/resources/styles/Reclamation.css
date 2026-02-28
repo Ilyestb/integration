@@ -1,0 +1,422 @@
+.reclamations-header {
+    -fx-background-color: white;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.03), 5, 0, 0, 0);
+}
+/* =============== RECLAMATIONS CARDS - DESIGN MINIMAL =============== */
+.reclamation-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 10, 0, 0, 2);
+    -fx-min-width: 380;
+    -fx-max-width: 380;
+    -fx-border-color: #edf2f7;
+    -fx-border-width: 1;
+    -fx-border-radius: 16;
+    -fx-transition: all 0.2s;
+}
+
+.reclamation-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 5);
+    -fx-border-color: #cbd5e0;
+}
+
+/* En-tête */
+.card-header {
+    -fx-background-color: transparent;
+    -fx-alignment: center-left;
+    -fx-spacing: 8;
+    -fx-border-color: transparent transparent #edf2f7 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.type-icon {
+    -fx-font-size: 20px;
+    -fx-min-width: 30;
+    -fx-alignment: center;
+}
+
+.type-label {
+    -fx-text-fill: #4a5568;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-transform: uppercase;
+}
+
+/* Badges minimalistes */
+.statut-badge-minimal {
+    -fx-padding: 4 12;
+    -fx-background-radius: 30;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-text-fill: white;
+    -fx-background-color: #718096;
+}
+
+.statut-badge-minimal.en_attente {
+    -fx-background-color: #f6ad55;
+    -fx-text-fill: #744210;
+}
+
+.statut-badge-minimal.en_cours {
+    -fx-background-color: #63b3ed;
+    -fx-text-fill: #1a365d;
+}
+
+.statut-badge-minimal.resolue {
+    -fx-background-color: #9ae6b4;
+    -fx-text-fill: #22543d;
+}
+
+.statut-badge-minimal.rejetee {
+    -fx-background-color: #fc8181;
+    -fx-text-fill: #742a2a;
+}
+
+/* Contenu */
+.info-prefix {
+    -fx-text-fill: #718096;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-min-width: 70;
+}
+
+.sujet-value {
+    -fx-text-fill: #2d3748;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-wrap-text: true;
+}
+
+.info-value {
+    -fx-text-fill: #4a5568;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+}
+
+.description-value {
+    -fx-text-fill: #4a5568;
+    -fx-font-size: 13px;
+    -fx-line-spacing: 3;
+    -fx-background-color: #f7fafc;
+    -fx-background-radius: 8;
+    -fx-padding: 8;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-wrap-text: true;
+}
+
+/* Boutons centrés */
+.btn-edit-minimal {
+    -fx-background-color: #4299e1;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-padding: 8 25;
+    -fx-background-radius: 25;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+    -fx-min-width: 100;
+}
+
+.btn-edit-minimal:hover {
+    -fx-background-color: #3182ce;
+    -fx-effect: dropshadow(gaussian, rgba(66, 153, 225, 0.3), 8, 0, 0, 0);
+}
+
+.btn-delete-minimal {
+    -fx-background-color: #f56565;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-padding: 8 25;
+    -fx-background-radius: 25;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+    -fx-min-width: 100;
+}
+
+.btn-delete-minimal:hover {
+    -fx-background-color: #e53e3e;
+    -fx-effect: dropshadow(gaussian, rgba(245, 101, 101, 0.3), 8, 0, 0, 0);
+}
+
+
+/* ScrollPane */
+.reclamations-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.reclamations-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.reclamations-grid {
+    -fx-background-color: transparent;
+}
+
+/*****************Ajouter Reclamation********************/
+/* =============== FORMULAIRE DE RÉCLAMATION =============== */
+.form-container {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 20, 0, 0, 5);
+}
+
+/* =============== TITRE =============== */
+.form-title {
+    -fx-text-fill: #2d3748;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 0 10 0;
+}
+
+/* =============== LABELS =============== */
+.input-label {
+    -fx-text-fill: #4a5568;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-padding: 0 0 0 5;
+}
+
+/* =============== CHAMPS DE TEXTE =============== */
+.input-field {
+    -fx-background-color: #f7fafc;
+    -fx-background-radius: 10;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 10;
+    -fx-font-size: 14px;
+    -fx-padding: 10 12;
+    -fx-prompt-text-fill: #a0aec0;
+    -fx-transition: all 0.3s;
+}
+
+.input-field:focused {
+    -fx-background-color: white;
+    -fx-border-color: #4299e1;
+    -fx-effect: dropshadow(gaussian, rgba(66,153,225,0.2), 5, 0, 0, 0);
+}
+
+.input-field:hover {
+    -fx-border-color: #cbd5e0;
+}
+
+/* =============== COMBOBOX =============== */
+.combo-box {
+    -fx-background-color: #f7fafc;
+    -fx-background-radius: 10;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 10;
+    -fx-font-size: 14px;
+}
+
+.combo-box:focused {
+    -fx-border-color: #4299e1;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0 10 10 0;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #4299e1;
+}
+
+.combo-box .list-cell {
+    -fx-padding: 8 12;
+    -fx-text-fill: #2d3748;
+}
+
+/* =============== TEXTAREA =============== */
+.text-area-field {
+    -fx-background-color: #f7fafc;
+    -fx-background-radius: 10;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 10;
+    -fx-font-size: 14px;
+}
+
+.text-area-field:focused {
+    -fx-border-color: #4299e1;
+}
+
+.text-area-field .content {
+    -fx-background-color: #f7fafc;
+    -fx-background-radius: 8;
+    -fx-padding: 8;
+}
+
+.text-area-field:focused .content {
+    -fx-background-color: white;
+}
+
+/* =============== MESSAGE =============== */
+.form-message {
+    -fx-text-fill: #48bb78;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-padding: 10;
+    -fx-background-color: #f0fff4;
+    -fx-background-radius: 8;
+    -fx-border-color: #9ae6b4;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-alignment: center;
+}
+
+.form-message{
+    -fx-text-fill: #f56565;
+    -fx-background-color: #fff5f5;
+    -fx-border-color: #feb2b2;
+}
+
+/* =============== BOUTONS =============== */
+.action-button-primary {
+    -fx-background-color: #4299e1;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-background-radius: 25;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(66,153,225,0.3), 10, 0, 0, 0);
+    -fx-padding: 10 20;
+    -fx-border: none;
+}
+
+.action-button-primary:hover {
+    -fx-background-color: #3182ce;
+    -fx-effect: dropshadow(gaussian, rgba(66,153,225,0.5), 15, 0, 0, 0);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.action-button-primary:pressed {
+    -fx-background-color: #2b6cb0;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.action-button-cancel {
+    -fx-background-color: #edf2f7;
+    -fx-text-fill: #4a5568;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-background-radius: 25;
+    -fx-cursor: hand;
+    -fx-padding: 10 20;
+    -fx-border: none;
+}
+
+.action-button-cancel:hover {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #2d3748;
+}
+
+.action-button-cancel:pressed {
+    -fx-background-color: #cbd5e0;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+/* =============== SCROLLBAR PERSONNALISÉE =============== */
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-pref-width: 12;
+    -fx-padding: 2;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #cbd5e0;
+    -fx-background-radius: 10;
+}
+
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #a0aec0;
+}
+
+.scroll-bar:vertical .track {
+    -fx-background-color: #f7fafc;
+    -fx-background-radius: 10;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+}
+
+.scroll-bar:vertical .increment-button,
+.scroll-bar:vertical .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* =============== ANIMATIONS =============== */
+@keyframes shake {
+    0%, 100% { -fx-translate-x: 0; }
+    25% { -fx-translate-x: 5px; }
+    75% { -fx-translate-x: -5px; }
+}
+
+.input-field {
+    -fx-border-color: #f56565;
+    -fx-animation: shake 0.3s;
+}
+
+/* =============== RESPONSIVE =============== */
+@media (max-width: 600px) {
+    .form-container {
+        -fx-pref-width: 100%;
+        -fx-padding: 15;
+    }
+
+    .action-button-primary,
+    .action-button-cancel {
+        -fx-pref-width: 140px;
+    }
+}
+
+/* =============== ÉTATS DE CHARGEMENT =============== */
+.action-button-primary:disabled {
+    -fx-opacity: 0.6;
+    -fx-cursor: wait;
+}
+
+/* =============== PLACEHOLDER PERSONNALISÉ =============== */
+.text-field .text-input,
+.text-area .text-input {
+    -fx-prompt-text-fill: #a0aec0;
+}
+
+/* =============== FOCUS RING =============== */
+.input-field:focused,
+.combo-box:focused,
+.text-area-field:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/*==============================Reponse============================*/
+.reponse-box{
+    -fx-background-color: rgba(46, 204, 113, 0.12);
+    -fx-border-color: rgba(46, 204, 113, 0.40);
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+
+.reponse-title{
+    -fx-font-weight: 800;
+}
+
+.reponse-date{
+    -fx-opacity: 0.75;
+    -fx-font-size: 12px;
+}
+
+.reponse-text{
+    -fx-text-fill: #2c3e50;
+    -fx-wrap-text: true;
+}

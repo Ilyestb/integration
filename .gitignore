@@ -1,0 +1,6 @@
+*.log
+target/
+.idea/
+*.class
+config.properties
+.env

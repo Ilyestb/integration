@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+
+
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.DashboardBack_OfficeController"
+            stylesheets="@styles/Dashboard_Back.css">
+
+    <!-- HEADER -->
+    <top>
+        <HBox styleClass="header" alignment="CENTER" spacing="10">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <Label text="TravelEase" styleClass="logo"/>
+        </HBox>
+    </top>
+
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox styleClass="sidebar" spacing="15">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Button fx:id="btnExcursions" styleClass="menu-btn-modern" text="🏞  Excursions"/>
+            <Button fx:id="btnGuides" styleClass="menu-btn-modern" text="🧑‍💼  Guides    "/>
+            <Button fx:id="btnForum" styleClass="menu-btn-modern" text="💬 Forum"/>
+            <Button fx:id="btnUtilisateurs" styleClass="menu-btn-modern" text="📋  Utilisateurs"/>
+            <Button fx:id="btnReclamations" styleClass="menu-btn-modern" text="📋  Reclamations"/>
+            <Button fx:id="btnEspaceClient" styleClass="menu-btn-modern" text="👤  Espace Client"/>
+
+            <!-- Juste tzid les boutons mte3kom hnee w tesstaamlou hedhi elli heya design mtaa l bouton
+             styleClass="menu-btn-modern" deja mwjouda
+             fel fichier css li bech nab3ath'ha   -->
+
+        </VBox>
+
+
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <StackPane fx:id="mainContent" styleClass="content"/>
+    </center>
+</BorderPane>

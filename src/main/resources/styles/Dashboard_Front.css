@@ -1,0 +1,607 @@
+/* =============== ROOT & GLOBAL =============== */
+.root-pane {
+    -fx-background-color: #f5f7fa;
+    -fx-font-family: 'Segoe UI', 'Poppins', 'System', sans-serif;
+}
+
+
+/* =============== HEADER =============== */
+.header {
+    -fx-background-color: linear-gradient(to bottom, #1e293b, #0f172a);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 5);
+}
+
+
+/* =============== SIDEBAR =============== */
+.sidebar {
+    -fx-background-color: linear-gradient(to bottom, #1e293b, #0f172a);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 15, 0, 0, 5);
+}
+
+.profile-container {
+    -fx-padding: 15 0 5 0;
+}
+
+.profile-circle {
+    -fx-fill: linear-gradient(to bottom right, #3b82f6, #8b5cf6);
+    -fx-stroke: white;
+    -fx-stroke-width: 3;
+}
+
+.profile-inner-circle {
+    -fx-fill: transparent;
+    -fx-stroke: rgba(255,255,255,0.3);
+    -fx-stroke-width: 2;
+    -fx-stroke-dash-array: 12 8;
+}
+
+.profile-emoji {
+    -fx-font-size: 40px;
+}
+
+.welcome-label {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.role-label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 13px;
+    -fx-padding: 0 0 10 0;
+}
+
+.sidebar-separator {
+    -fx-background-color: #334155;
+    -fx-opacity: 0.5;
+    -fx-padding: 0 0 5 0;
+}
+
+/* Menu Buttons */
+.menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-padding: 12 15;
+    -fx-alignment: CENTER_LEFT;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.menu-button:hover {
+    -fx-background-color: #334155;
+    -fx-text-fill: white;
+}
+
+.menu-button.active {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.3), 10, 0, 0, 0);
+}
+
+/* Logout Button */
+.logout-button {
+    -fx-background-color: rgba(239,68,68,0.1);
+    -fx-text-fill: #f87171;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 15;
+    -fx-background-radius: 10;
+    -fx-border-color: rgba(239,68,68,0.3);
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+    -fx-margin: 20 0 0 0;
+}
+
+.logout-button:hover {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+}
+
+/* =============== TOP BAR =============== */
+.top-bar {
+    -fx-background-color: white;
+    -fx-padding: 10 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 0);
+}
+
+.top-bar-title {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+.user-name {
+    -fx-text-fill: #1e293b;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+}
+
+.notification-badge {
+    -fx-fill: #ef4444;
+}
+
+.notification-count {
+    -fx-text-fill: white;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.small-avatar {
+    -fx-cursor: hand;
+}
+
+.avatar-circle {
+    -fx-fill: linear-gradient(to bottom right, #3b82f6, #8b5cf6);
+}
+
+.avatar-initials {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* =============== CONTENT AREA =============== */
+.content-area {
+    -fx-background-color: #f8fafc;
+}
+
+/* =============== EXCURSIONS CONTAINER =============== */
+.excursions-container {
+    -fx-background-color: #f8fafc;
+}
+
+.excursions-header {
+    -fx-background-color: white;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.03), 5, 0, 0, 0);
+}
+
+.page-title {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-font-family: 'Poppins';
+}
+
+.count-badge {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #475569;
+    -fx-padding: 6 15;
+    -fx-background-radius: 30;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+}
+
+/* Search Field */
+.search-field {
+    -fx-background-color: white;
+    -fx-background-radius: 30;
+    -fx-border-radius: 30;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1.5;
+    -fx-prompt-text-fill: #94a3b8;
+    -fx-font-size: 14px;
+}
+
+.search-field:focused {
+    -fx-border-color: #3b82f6;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.1), 0, 10, 0, 0);
+}
+/* Les boutons dans la barre de recherche*/
+/* Primary Button */
+.primary-button {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-padding: 10 25;
+    -fx-background-radius: 30;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.3), 15, 0, 0, 0);
+}
+
+.primary-button:hover {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316); /* dégradé jaune-orange */
+    -fx-text-fill: white;
+}
+
+.menu-btn-modern {
+    -fx-background-color:  #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-padding: 10 25;
+    -fx-background-radius: 30;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.3), 15, 0, 0, 0);
+}
+
+.menu-btn-modern:hover {
+    -fx-background-color: linear-gradient(to right, #facc15, #f97316); /* dégradé jaune-orange */
+    -fx-text-fill: white;
+}
+
+/* Filters Bar */
+.filters-bar {
+    -fx-padding: 5 0 0 0;
+}
+
+.filter-chip {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #475569;
+    -fx-padding: 6 16;
+    -fx-background-radius: 30;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+}
+
+.filter-chip:hover {
+    -fx-background-color: #e2e8f0;
+}
+
+/* ScrollPane */
+.excursions-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.excursions-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.excursions-grid {
+    -fx-background-color: transparent;
+}
+
+/* =============== EXCURSION CARDS =============== */
+.excursion-card {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 15, 0, 0, 5);
+    -fx-min-width: 380;
+    -fx-max-width: 380;
+    -fx-cursor: hand;
+    -fx-transition: all 0.3s;
+}
+
+.excursion-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.15), 25, 0, 0, 10);
+    -fx-translate-y: -3;
+}
+
+.card-image-container {
+    -fx-background-radius: 20 20 0 0;
+    -fx-background-color: linear-gradient(to bottom right, #3b82f6, #8b5cf6);
+}
+
+.card-image {
+    -fx-background-radius: 20 20 0 0;
+}
+
+.card-badge {
+    -fx-background-color: rgba(0,0,0,0.6);
+    /*-fx-backdrop-filter: blur(10px);*/
+    -fx-text-fill: white;
+    -fx-padding: 5 12;
+    -fx-background-radius: 25;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.card-content {
+    -fx-padding: 18;
+    -fx-spacing: 10;
+}
+
+.excursion-title {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.excursion-location {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 13px;
+    -fx-graphic-text-gap: 6;
+}
+
+.excursion-meta {
+    -fx-spacing: 15;
+    -fx-alignment: center-left;
+    -fx-padding: 0 28 0 0;
+}
+
+.meta-item {
+    -fx-spacing: 5;
+    -fx-alignment: center-left;
+
+}
+
+.meta-icon {
+    -fx-text-fill: #3b82f6;
+    -fx-font-size: 14px;
+}
+
+.meta-text {
+    -fx-text-fill: #475569;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+}
+
+.excursion-price {
+    -fx-text-fill: #475569;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.price-unit {
+    -fx-background-color: #dcfce7;
+    -fx-background-radius: 12;
+    -fx-text-fill:  #475569;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.excursion-description {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 12px;
+    -fx-wrap-text: true;
+}
+
+.excursion-date{
+    -fx-text-fill: #64748b;
+    -fx-font-size: 12px;
+    -fx-padding: 0 160 0 0;
+}
+
+/* Guide Section */
+.guide-section {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 15;
+    -fx-padding: 15;
+    -fx-spacing: 8;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 15;
+    -fx-border-width: 1;
+}
+
+.guide-info {
+    -fx-alignment: center-left;
+    -fx-spacing: 10;
+}
+
+.guide-avatar-small {
+    -fx-fill: linear-gradient(to bottom right, #3b82f6, #8b5cf6);
+}
+
+.guide-name-link {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
+
+.guide-name-link:hover {
+    -fx-text-fill: #3b82f6;
+}
+
+.guide-status {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 8;
+    -fx-background-radius: 12;
+}
+
+.status-available {
+    -fx-background-color: #dcfce7;
+    -fx-text-fill: #16a34a;
+}
+
+.status-unavailable {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #dc2626;
+}
+
+.guide-lang {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+}
+
+.change-guide-button {
+    -fx-background-color: #f59e0b;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 12;
+    -fx-background-radius: 20;
+    -fx-cursor: hand;
+}
+
+.change-guide-button:hover {
+    -fx-background-color: #d97706;
+}
+
+.book-button {
+    -fx-background-color: #2c3e50;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 8 12;
+    -fx-cursor: hand;
+}
+
+.book-button:hover {
+    -fx-background-color: #3498db;
+}
+
+/* =============== INFORMATIONS GUIDE =============== */
+.guide-dialog {
+    -fx-background-color: #faf9fe;  /* Fond légèrement violet très clair */
+    -fx-background-radius: 25;
+    -fx-padding: 25;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 20, 0, 0, 10);
+    -fx-border-color: linear-gradient(to bottom, #e2e8f0, transparent);
+    -fx-border-width: 1;
+    -fx-border-radius: 25;
+}
+
+.guide-dialog > .content {
+    -fx-padding: 25;
+}
+
+.guide-avatar-large {
+    -fx-fill: linear-gradient(to bottom right, #3b82f6, #8b5cf6, #c084fc);
+    -fx-stroke: white;
+    -fx-stroke-width: 3;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.3), 15, 0, 0, 5);
+}
+
+.guide-name-large {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-font-family: "System Bold";
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 2, 0, 0, 1);
+}
+
+.detail-row {
+    -fx-background-color: #ffffff;  /* Lignes en blanc contrasté */
+    -fx-background-radius: 12;
+    -fx-padding: 15 18;
+    -fx-spacing: 15;
+    -fx-alignment: center-left;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 2);
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 0 0 0 4;
+    -fx-border-radius: 12;
+}
+
+.detail-row:hover {
+    -fx-background-color: #f1f5f9;
+    -fx-border-color: #3b82f6;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.15), 10, 0, 0, 3);
+}
+
+.detail-label {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 14px;
+    -fx-min-width: 100;
+    -fx-font-weight: 500;
+}
+
+.detail-value {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 15px;
+    -fx-font-weight: 600;
+    -fx-font-family: "System Bold";
+}
+
+/* =============== GUIDE LIST ITEMS - Lavande =============== */
+.guide-list-item {
+    -fx-background-color: #fbf9fd;
+    -fx-background-radius: 15;
+    -fx-padding: 15;
+    -fx-spacing: 8;
+    -fx-effect: dropshadow(gaussian, rgba(80,60,110,0.03), 5, 0, 0, 2);
+    -fx-border-color: #e4d9f0;
+    -fx-border-radius: 15;
+    -fx-cursor: hand;
+}
+
+.guide-list-item:hover {
+    -fx-border-color: #b39ddb;
+    -fx-effect: dropshadow(gaussian, rgba(100,70,130,0.1), 10, 0, 0, 5);
+}
+
+.guide-item-name {
+    -fx-text-fill: #3f3866;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.guide-item-details {
+    -fx-text-fill: #655c8a;
+    -fx-font-size: 12px;
+}
+
+.guide-item-contact {
+    -fx-text-fill: #836fa9;
+    -fx-font-size: 11px;
+    -fx-font-weight: 500;
+}
+
+/*========================== QRcode=================================*/
+.qr-code {
+    -fx-padding: 8;
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 8, 0, 0, 2);
+}
+/* Conteneur QR */
+.qr-container {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-padding: 15;
+    -fx-spacing: 10;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 10, 0, 0, 3);
+    -fx-border-color: #ecf0f1;
+    -fx-border-radius: 15;
+}
+
+/* Titre QR */
+.qr-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+/* Image QR */
+.qr-code {
+    -fx-padding: 8;
+}
+/*========================== PDF Bouton Dans La Carte =================================*/
+.pdf-button {
+    -fx-background-color: #2c3e50;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 8 12;
+    -fx-cursor: hand;
+}
+
+.pdf-button:hover {
+    -fx-background-color: #3498db;
+}
+
+.card-actions {
+    -fx-padding: 10 0 0 0;
+}
+
+/*========================== Meteo =================================*/
+.meteo-btn{
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-background-radius: 20;;
+    -fx-padding: 6 12;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+}
+
+.meteo-btn:hover{
+    -fx-background-color: #1f4e79;
+}
+
+
+
+
+
+
+
+
+
