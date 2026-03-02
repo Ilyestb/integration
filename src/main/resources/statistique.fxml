@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.StatistiqueController"
+            prefWidth="1200" prefHeight="750"
+            style="-fx-background-color: #f5f7fa;">
+
+    <!-- ═══ SIDEBAR ══════════════════════════════════════════ -->
+    <left>
+        <VBox prefWidth="240" spacing="0" style="-fx-background-color: #2c3e50;">
+            <VBox alignment="CENTER" style="-fx-padding: 30 20 22 20;">
+                <Label text="✦ TravelEase"
+                       style="-fx-font-size: 20px; -fx-font-weight: 700; -fx-text-fill: #ecf0f1; -fx-font-family: 'Georgia';"/>
+                <Label text="Administration" style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+            </VBox>
+            <Separator style="-fx-background-color: #34495e;"/>
+            <VBox spacing="4" style="-fx-padding: 16 12 0 12;">
+                <Label text="NAVIGATION" style="-fx-font-size: 10px; -fx-text-fill: #7f8c8d; -fx-padding: 8 8 4 8;"/>
+                <Button text="⊞  Dashboard" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#handleDashboard"
+                        style="-fx-background-color: transparent; -fx-text-fill: #bdc3c7; -fx-font-size: 13px; -fx-padding: 10 16; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                <Button text="🎫  Offres" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#handleOffres"
+                        style="-fx-background-color: transparent; -fx-text-fill: #bdc3c7; -fx-font-size: 13px; -fx-padding: 10 16; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                <Button text="📅  Événements" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#handleEvents"
+                        style="-fx-background-color: transparent; -fx-text-fill: #bdc3c7; -fx-font-size: 13px; -fx-padding: 10 16; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                <Button text="👤  Utilisateurs" maxWidth="Infinity" alignment="CENTER_LEFT"
+                        style="-fx-background-color: transparent; -fx-text-fill: #bdc3c7; -fx-font-size: 13px; -fx-padding: 10 16; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                <Button text="📊  Statistiques" maxWidth="Infinity" alignment="CENTER_LEFT"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 16; -fx-background-radius: 6; -fx-cursor: hand;
+                               -fx-effect: dropshadow(gaussian, rgba(52,152,219,0.3), 8, 0, 0, 0);"/>
+            </VBox>
+            <Region VBox.vgrow="ALWAYS"/>
+            <VBox style="-fx-padding: 16 12; -fx-border-color: #34495e; -fx-border-width: 1 0 0 0;">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="A"
+                           style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-min-width: 34; -fx-min-height: 34;
+                                  -fx-max-width: 34; -fx-max-height: 34; -fx-background-radius: 50; -fx-font-weight: 700; -fx-alignment: center;"/>
+                    <VBox>
+                        <Label text="Administrateur" style="-fx-font-size: 12px; -fx-text-fill: #ecf0f1;"/>
+                        <Label text="admin@travel.tn" style="-fx-font-size: 10px; -fx-text-fill: #7f8c8d;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- ═══ MAIN ══════════════════════════════════════════════ -->
+    <center>
+        <VBox style="-fx-background-color: #f5f7fa;">
+
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="16"
+                  style="-fx-padding: 18 32; -fx-background-color: white;
+                         -fx-border-color: #edf2f7; -fx-border-width: 0 0 1 0;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 6, 0, 0, 2);">
+                <VBox>
+                    <Label text="Statistiques"
+                           style="-fx-font-size: 22px; -fx-font-weight: 700; -fx-text-fill: #2c3e50;"/>
+                    <Label text="Vue d'ensemble des offres et événements"
+                           style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="🔄  Rafraîchir" onAction="#handleRefresh"
+                        style="-fx-background-color: #ebf5fb; -fx-text-fill: #3498db; -fx-font-size: 13px;
+                               -fx-padding: 10 20; -fx-background-radius: 8; -fx-border-color: #aed6f1;
+                               -fx-border-radius: 8; -fx-cursor: hand; -fx-font-weight: 700;"/>
+            </HBox>
+
+            <!-- Content -->
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                        style="-fx-background: #f5f7fa; -fx-background-color: #f5f7fa; -fx-border-color: transparent;">
+                <VBox spacing="28" style="-fx-padding: 36 48;">
+
+                    <Label text="Répartition Active / Expirée"
+                           style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #2c3e50;"/>
+
+                    <!-- Deux graphiques côte à côte -->
+                    <HBox spacing="40" alignment="TOP_CENTER">
+
+                        <!-- ═══ DONUT OFFRES ═══ -->
+                        <VBox spacing="22" alignment="CENTER" HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: white; -fx-padding: 32; -fx-background-radius: 16;
+                                     -fx-border-color: #d6eaf8; -fx-border-radius: 16; -fx-border-width: 2;
+                                     -fx-effect: dropshadow(gaussian, rgba(52,152,219,0.12), 16, 0, 0, 6);">
+
+                            <Label text="🎫  Offres"
+                                   style="-fx-font-size: 17px; -fx-font-weight: 700; -fx-text-fill: #2c3e50;"/>
+                            <Separator style="-fx-background-color: #d6eaf8;"/>
+
+                            <PieChart fx:id="offresPieChart"
+                                      prefWidth="300" prefHeight="260"
+                                      labelsVisible="true"
+                                      legendVisible="false"
+                                      style="-fx-background-color: transparent;"/>
+
+                            <!-- Total -->
+                            <VBox alignment="CENTER" spacing="3">
+                                <Label text="TOTAL OFFRES"
+                                       style="-fx-font-size: 10px; -fx-text-fill: #7f8c8d; -fx-font-weight: 700;"/>
+                                <Label fx:id="totalOffresLabel" text="—"
+                                       style="-fx-font-size: 42px; -fx-font-weight: 700; -fx-text-fill: #3498db;"/>
+                            </VBox>
+
+                            <!-- Légende -->
+                            <VBox spacing="12" maxWidth="260"
+                                  style="-fx-background-color: #ebf5fb; -fx-padding: 16; -fx-background-radius: 10;
+                                         -fx-border-color: #d6eaf8; -fx-border-radius: 10; -fx-border-width: 1;">
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <Label text="■" style="-fx-text-fill: #3498db; -fx-font-size: 16px;"/>
+                                    <Label text="Actives" style="-fx-font-size: 13px; -fx-text-fill: #2c3e50; -fx-min-width: 80; -fx-font-weight: 600;"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="offresActivePctLabel" text="—%"
+                                           style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #3498db;"/>
+                                </HBox>
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <Label text="■" style="-fx-text-fill: #1a5276; -fx-font-size: 16px;"/>
+                                    <Label text="Expirées" style="-fx-font-size: 13px; -fx-text-fill: #2c3e50; -fx-min-width: 80; -fx-font-weight: 600;"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="offresExpirePctLabel" text="—%"
+                                           style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #1a5276;"/>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+
+                        <!-- ═══ DONUT ÉVÉNEMENTS ═══ -->
+                        <VBox spacing="22" alignment="CENTER" HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: white; -fx-padding: 32; -fx-background-radius: 16;
+                                     -fx-border-color: #d6eaf8; -fx-border-radius: 16; -fx-border-width: 2;
+                                     -fx-effect: dropshadow(gaussian, rgba(52,152,219,0.12), 16, 0, 0, 6);">
+
+                            <Label text="📅  Événements"
+                                   style="-fx-font-size: 17px; -fx-font-weight: 700; -fx-text-fill: #2c3e50;"/>
+                            <Separator style="-fx-background-color: #d6eaf8;"/>
+
+                            <PieChart fx:id="eventsPieChart"
+                                      prefWidth="300" prefHeight="260"
+                                      labelsVisible="true"
+                                      legendVisible="false"
+                                      style="-fx-background-color: transparent;"/>
+
+                            <!-- Total -->
+                            <VBox alignment="CENTER" spacing="3">
+                                <Label text="TOTAL ÉVÉNEMENTS"
+                                       style="-fx-font-size: 10px; -fx-text-fill: #7f8c8d; -fx-font-weight: 700;"/>
+                                <Label fx:id="totalEventsLabel" text="—"
+                                       style="-fx-font-size: 42px; -fx-font-weight: 700; -fx-text-fill: #3498db;"/>
+                            </VBox>
+
+                            <!-- Légende -->
+                            <VBox spacing="12" maxWidth="260"
+                                  style="-fx-background-color: #ebf5fb; -fx-padding: 16; -fx-background-radius: 10;
+                                         -fx-border-color: #d6eaf8; -fx-border-radius: 10; -fx-border-width: 1;">
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <Label text="■" style="-fx-text-fill: #3498db; -fx-font-size: 16px;"/>
+                                    <Label text="Actifs" style="-fx-font-size: 13px; -fx-text-fill: #2c3e50; -fx-min-width: 80; -fx-font-weight: 600;"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="eventsActivePctLabel" text="—%"
+                                           style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #3498db;"/>
+                                </HBox>
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <Label text="■" style="-fx-text-fill: #1a5276; -fx-font-size: 16px;"/>
+                                    <Label text="Expirés" style="-fx-font-size: 13px; -fx-text-fill: #2c3e50; -fx-min-width: 80; -fx-font-weight: 600;"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="eventsExpirePctLabel" text="—%"
+                                           style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #1a5276;"/>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,62 +1,78 @@
 package controllers;
 
 import entities.Event;
-import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import services.HolidayService;
+import services.WikipediaService;
 import services.ServiceEvent;
 
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.sql.Date;
-import java.sql.SQLException;
 import java.util.ResourceBundle;
+import javafx.scene.layout.VBox;
 
 public class GestionEventController implements Initializable {
 
-    // ── Champs formulaire ─────────────────────────────────────
     @FXML private TextField        titreField;
     @FXML private TextArea         descriptionField;
     @FXML private TextField        lieuField;
+    @FXML private TextField        prixField;
+    @FXML private TextField        capaciteField;
+    @FXML private ComboBox<String> statutField;
     @FXML private DatePicker       dateEventField;
     @FXML private DatePicker       dateFinField;
-    @FXML private TextField        capaciteField;
-    @FXML private TextField        prixField;
-    @FXML private ComboBox<String> statutField;
     @FXML private TextField        imageField;
+    @FXML private Label            errorLabel;
+    @FXML private Label            holidayLabel;
 
-    // ── Mode update ───────────────────────────────────────────
-    @FXML private Label idLabel;
-    @FXML private Label statutBadge;
+    @FXML private VBox  wikiBox;
+    @FXML private Label wikiTitleLabel;
+    @FXML private Label wikiDescLabel;
+    @FXML private Label wikiExtractLabel;
+    @FXML private Label wikiLinkLabel;
 
-    // ── Feedback ──────────────────────────────────────────────
-    @FXML private Label errorLabel;
-
-    // ── Service ───────────────────────────────────────────────
-    private final ServiceEvent serviceEvent = new ServiceEvent();
+    private final ServiceEvent     serviceEvent   = new ServiceEvent();
+    private final WikipediaService wikiService    = new WikipediaService();
+    private final HolidayService   holidayService = new HolidayService();
     private Event eventEnCours = null;
 
-    // ─────────────────────────────────────────────────────────
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        statutField.setItems(FXCollections.observableArrayList(
-                "active", "inactive", "expire", "complet"
-        ));
+        statutField.getItems().addAll("active", "expire");
         hideError();
+        hideWiki();
+
+        if (lieuField != null) {
+            lieuField.focusedProperty().addListener((obs, wasFocused, isNowFocused) -> {
+                if (!isNowFocused && !lieuField.getText().isBlank())
+                    searchWikipedia(lieuField.getText());
+            });
+        }
+
+        if (dateEventField != null) {
+            dateEventField.valueProperty().addListener((obs, oldVal, newVal) -> {
+                if (newVal == null) { setHolidayLabel("", false); return; }
+                new Thread(() -> {
+                    HolidayService.HolidayResult r = holidayService.checkHoliday(
+                            newVal.getYear(), newVal.getMonthValue(), newVal.getDayOfMonth());
+                    javafx.application.Platform.runLater(() ->
+                            setHolidayLabel(r.message, r.isHoliday));
+                }).start();
+            });
+        }
     }
 
-    // ── initData pour le mode modification ────────────────────
     public void initData(Event e) {
         this.eventEnCours = e;
-
         titreField.setText(e.getTitre());
         descriptionField.setText(e.getDescription());
         lieuField.setText(e.getLieu());
@@ -64,75 +80,102 @@ public class GestionEventController implements Initializable {
         capaciteField.setText(String.valueOf(e.getCapacite()));
         statutField.setValue(e.getStatut());
         imageField.setText(e.getImage() != null ? e.getImage() : "");
+        if (e.getDateEvent() != null) dateEventField.setValue(e.getDateEvent().toLocalDate());
+        if (e.getDateFin()   != null) dateFinField.setValue(e.getDateFin().toLocalDate());
+        if (e.getLieu() != null && !e.getLieu().isBlank()) searchWikipedia(e.getLieu());
+    }
 
-        if (e.getDateEvent() != null)
-            dateEventField.setValue(e.getDateEvent().toLocalDate());
-        if (e.getDateFin() != null)
-            dateFinField.setValue(e.getDateFin().toLocalDate());
+    private void searchWikipedia(String lieu) {
+        showWiki();
+        if (wikiExtractLabel != null) {
+            wikiExtractLabel.setText("🔍 Recherche Wikipedia...");
+            wikiExtractLabel.setStyle("-fx-text-fill: #64748b; -fx-font-size: 11px;");
+        }
+        new Thread(() -> {
+            WikipediaService.WikiResult result = wikiService.search(lieu);
+            javafx.application.Platform.runLater(() -> displayWikiResult(result));
+        }).start();
+    }
 
-        if (idLabel    != null) idLabel.setText("#" + e.getIdEvent());
-        if (statutBadge != null) {
-            statutBadge.setText(e.getStatut());
-            applyBadgeStyle(statutBadge, e.getStatut());
+    @FXML
+    private void handleSearchWiki(ActionEvent e) {
+        if (!lieuField.getText().isBlank()) searchWikipedia(lieuField.getText());
+    }
+
+    private void displayWikiResult(WikipediaService.WikiResult result) {
+        showWiki();
+        if (!result.found) {
+            if (wikiExtractLabel != null) {
+                wikiExtractLabel.setText(result.message);
+                wikiExtractLabel.setStyle("-fx-text-fill: #dc2626; -fx-font-size: 11px;");
+            }
+            return;
+        }
+        if (wikiTitleLabel != null) {
+            wikiTitleLabel.setText("📖 " + result.title);
+            // thème clair — bleu
+            wikiTitleLabel.setStyle("-fx-font-size: 13px; -fx-font-weight: 700; -fx-text-fill: #3b82f6;");
+            wikiTitleLabel.setVisible(true); wikiTitleLabel.setManaged(true);
+        }
+        if (wikiDescLabel != null && result.description != null) {
+            wikiDescLabel.setText(result.description);
+            wikiDescLabel.setStyle("-fx-font-size: 11px; -fx-text-fill: #64748b;");
+            wikiDescLabel.setVisible(true); wikiDescLabel.setManaged(true);
+        }
+        if (wikiExtractLabel != null && result.extract != null) {
+            wikiExtractLabel.setText(result.extract);
+            // thème clair — texte sombre
+            wikiExtractLabel.setStyle("-fx-font-size: 11px; -fx-text-fill: #334155; -fx-padding: 6 0;");
+            wikiExtractLabel.setVisible(true); wikiExtractLabel.setManaged(true);
+        }
+        if (wikiLinkLabel != null && result.pageUrl != null) {
+            wikiLinkLabel.setText("🔗 Voir sur Wikipedia");
+            wikiLinkLabel.setStyle("-fx-text-fill: #3b82f6; -fx-font-size: 11px; -fx-cursor: hand; -fx-underline: true;");
+            wikiLinkLabel.setOnMouseClicked(ev -> {
+                try { java.awt.Desktop.getDesktop().browse(new java.net.URI(result.pageUrl)); }
+                catch (Exception ex) { System.err.println("Lien non ouvert : " + ex.getMessage()); }
+            });
+            wikiLinkLabel.setVisible(true); wikiLinkLabel.setManaged(true);
+        }
+        if (descriptionField != null && (descriptionField.getText() == null
+                || descriptionField.getText().isBlank()) && result.extractFull != null) {
+            String desc = result.extractFull.length() > 300
+                    ? result.extractFull.substring(0, 300) + "..." : result.extractFull;
+            descriptionField.setText(desc);
         }
     }
 
-    // ── Ajouter ───────────────────────────────────────────────
+    private void showWiki() {
+        if (wikiBox != null) { wikiBox.setVisible(true); wikiBox.setManaged(true); }
+    }
+    private void hideWiki() {
+        if (wikiBox != null) { wikiBox.setVisible(false); wikiBox.setManaged(false); }
+    }
+
     @FXML
     private void handleSave(ActionEvent event) {
         if (!validateForm()) return;
         try {
-            serviceEvent.ajouter(buildFromForm());
-            showSuccess("Événement ajouté avec succès !");
-            clearForm();
+            serviceEvent.ajouter(buildEventFromForm());
             navigateTo("/event/listevent.fxml", event);
-        } catch (SQLException e) {
-            showError("Erreur base de données : " + e.getMessage());
-        } catch (IOException e) {
-            showError("Erreur navigation : " + e.getMessage());
-        }
+        } catch (Exception ex) { showError("Erreur : " + ex.getMessage()); }
     }
 
-    // ── Modifier ──────────────────────────────────────────────
     @FXML
     private void handleUpdate(ActionEvent event) {
         if (!validateForm()) return;
         if (eventEnCours == null) { showError("Aucun événement sélectionné."); return; }
         try {
-            Event e = buildFromForm();
+            Event e = buildEventFromForm();
             e.setIdEvent(eventEnCours.getIdEvent());
             serviceEvent.modifier(e);
-            showSuccess("Événement modifié avec succès !");
             navigateTo("/event/listevent.fxml", event);
-        } catch (SQLException e) {
-            showError("Erreur base de données : " + e.getMessage());
-        } catch (IOException e) {
-            showError("Erreur navigation : " + e.getMessage());
-        }
+        } catch (Exception ex) { showError("Erreur : " + ex.getMessage()); }
     }
 
-    // ── Supprimer ─────────────────────────────────────────────
-    @FXML
-    private void handleDelete(ActionEvent event) {
-        if (eventEnCours == null) return;
-
-        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
-        confirm.setTitle("Confirmer la suppression");
-        confirm.setHeaderText("Supprimer « " + eventEnCours.getTitre() + " » ?");
-        confirm.setContentText("Cette action est irréversible.");
-
-        confirm.showAndWait().ifPresent(result -> {
-            if (result == ButtonType.OK) {
-                try {
-                    serviceEvent.supprimer(eventEnCours.getIdEvent());
-                    navigateTo("/event/listevent.fxml", event);
-                } catch (SQLException e) {
-                    showError("Erreur suppression : " + e.getMessage());
-                } catch (IOException e) {
-                    showError("Erreur navigation : " + e.getMessage());
-                }
-            }
-        });
+    @FXML private void handleBack(ActionEvent event) {
+        try { navigateTo("/event/listevent.fxml", event); }
+        catch (IOException e) { showError("Erreur navigation."); }
     }
 
     @FXML
@@ -140,87 +183,60 @@ public class GestionEventController implements Initializable {
         FileChooser fc = new FileChooser();
         fc.setTitle("Choisir une image");
         fc.getExtensionFilters().add(
-                new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.webp")
-        );
+                new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg", "*.jpeg", "*.gif"));
         File file = fc.showOpenDialog(getStage(event));
         if (file != null) imageField.setText(file.getAbsolutePath());
     }
 
-    @FXML
-    private void handleBack(ActionEvent event) {
-        try { navigateTo("/event/listevent.fxml", event); }
-        catch (IOException e) { showError("Erreur navigation : " + e.getMessage()); }
-    }
-
-    // ── Helpers ───────────────────────────────────────────────
-    private Event buildFromForm() {
-        Event e = new Event();
-        e.setTitre(titreField.getText().trim());
-        e.setDescription(descriptionField.getText().trim());
-        e.setLieu(lieuField.getText().trim());
-        e.setPrix(Double.parseDouble(prixField.getText().trim()));
-        e.setCapacite(Integer.parseInt(capaciteField.getText().trim()));
-        e.setStatut(statutField.getValue());
-        e.setImage(imageField.getText().trim());
-        e.setDateEvent(Date.valueOf(dateEventField.getValue()));
-        e.setDateFin(Date.valueOf(dateFinField.getValue()));
-        return e;
+    private Event buildEventFromForm() {
+        return new Event(0,
+                titreField.getText().trim(), descriptionField.getText().trim(),
+                lieuField.getText().trim(), Date.valueOf(dateEventField.getValue()),
+                dateFinField.getValue() != null ? Date.valueOf(dateFinField.getValue()) : null,
+                Integer.parseInt(capaciteField.getText().trim()),
+                Double.parseDouble(prixField.getText().trim()),
+                statutField.getValue(), imageField.getText().trim());
     }
 
     private boolean validateForm() {
         hideError();
-        if (titreField.getText().isBlank())          { showError("Le titre est obligatoire.");         return false; }
-        if (lieuField.getText().isBlank())           { showError("Le lieu est obligatoire.");          return false; }
-        if (prixField.getText().isBlank())           { showError("Le prix est obligatoire.");          return false; }
-        try {
-            if (Double.parseDouble(prixField.getText().trim()) < 0)
-            { showError("Le prix doit être positif."); return false; }
-        } catch (NumberFormatException e) { showError("Prix invalide."); return false; }
-        if (capaciteField.getText().isBlank())       { showError("La capacité est obligatoire.");      return false; }
-        try {
-            if (Integer.parseInt(capaciteField.getText().trim()) < 0)
-            { showError("La capacité doit être ≥ 0."); return false; }
-        } catch (NumberFormatException e) { showError("Capacité invalide."); return false; }
-        if (statutField.getValue() == null)          { showError("Veuillez sélectionner un statut.");  return false; }
-        if (dateEventField.getValue() == null)       { showError("La date de l'événement est obligatoire."); return false; }
-        if (dateFinField.getValue() == null)         { showError("La date de fin est obligatoire.");   return false; }
-        if (!dateFinField.getValue().isAfter(dateEventField.getValue()))
-        { showError("La date de fin doit être après la date de l'événement."); return false; }
+        if (titreField.getText().isBlank())    { showError("Titre obligatoire.");          return false; }
+        if (lieuField.getText().isBlank())     { showError("Lieu obligatoire.");            return false; }
+        if (dateEventField.getValue() == null) { showError("Date événement obligatoire."); return false; }
+        if (statutField.getValue() == null)    { showError("Statut obligatoire.");          return false; }
+        try { Double.parseDouble(prixField.getText().trim()); }
+        catch (NumberFormatException e)        { showError("Prix invalide.");               return false; }
+        try { Integer.parseInt(capaciteField.getText().trim()); }
+        catch (NumberFormatException e)        { showError("Capacité invalide.");           return false; }
         return true;
     }
 
-    private void clearForm() {
-        titreField.clear(); descriptionField.clear(); lieuField.clear();
-        prixField.clear();  capaciteField.clear();    imageField.clear();
-        statutField.setValue(null);
-        dateEventField.setValue(null); dateFinField.setValue(null);
+    private void setHolidayLabel(String text, boolean isWarning) {
+        if (holidayLabel == null) return;
+        holidayLabel.setText(text);
+        holidayLabel.setStyle(isWarning
+                // thème clair orange warning
+                ? "-fx-text-fill: #ca8a04; -fx-font-size: 12px; -fx-font-weight: 700;" +
+                "-fx-padding: 6 12; -fx-background-color: #fef9c3; -fx-background-radius: 6;"
+                // thème clair vert succès
+                : "-fx-text-fill: #16a34a; -fx-font-size: 11px; -fx-padding: 4 12;" +
+                "-fx-background-color: #dcfce7; -fx-background-radius: 6;");
+        holidayLabel.setVisible(!text.isEmpty());
+        holidayLabel.setManaged(!text.isEmpty());
     }
 
     private void showError(String msg) {
         if (errorLabel == null) return;
-        errorLabel.setText("⚠  " + msg);
+        errorLabel.setText("⚠ " + msg);
+        errorLabel.setStyle(
+                "-fx-text-fill: #dc2626; -fx-background-color: #fee2e2;" +
+                        "-fx-padding: 8 12; -fx-background-radius: 8; -fx-font-size: 12px;");
         errorLabel.setVisible(true); errorLabel.setManaged(true);
-        errorLabel.getStyleClass().setAll("label-error");
     }
-    private void showSuccess(String msg) {
-        if (errorLabel == null) return;
-        errorLabel.setText("✓  " + msg);
-        errorLabel.setVisible(true); errorLabel.setManaged(true);
-        errorLabel.getStyleClass().setAll("label-success");
-    }
+
     private void hideError() {
         if (errorLabel == null) return;
         errorLabel.setVisible(false); errorLabel.setManaged(false);
-    }
-
-    private void applyBadgeStyle(Label badge, String statut) {
-        badge.getStyleClass().clear();
-        switch (statut) {
-            case "active"  -> badge.getStyleClass().add("badge-active");
-            case "expire"  -> badge.getStyleClass().add("badge-expired");
-            case "complet" -> badge.getStyleClass().add("badge-full");
-            default        -> badge.getStyleClass().add("badge-inactive");
-        }
     }
 
     private void navigateTo(String path, ActionEvent event) throws IOException {

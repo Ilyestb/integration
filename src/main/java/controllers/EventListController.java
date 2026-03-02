@@ -25,34 +25,26 @@ import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.stream.Collectors;
 
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
 public class EventListController implements Initializable {
 
-    // ── Table ─────────────────────────────────────────────────
-    @FXML private TableView<Event>              eventTable;
-    @FXML private TableColumn<Event, Integer>   colId;
-    @FXML private TableColumn<Event, String>    colTitre;
-    @FXML private TableColumn<Event, String>    colLieu;
-    @FXML private TableColumn<Event, String>    colDateEvent;
-    @FXML private TableColumn<Event, String>    colDateFin;
-    @FXML private TableColumn<Event, Integer>   colCapacite;
-    @FXML private TableColumn<Event, Double>    colPrix;
-    @FXML private TableColumn<Event, String>    colStatut;
-    @FXML private TableColumn<Event, Void>      colActions;
+    @FXML private TableView<Event>            eventTable;
+    @FXML private TableColumn<Event, Integer> colId;
+    @FXML private TableColumn<Event, String>  colTitre;
+    @FXML private TableColumn<Event, String>  colLieu;
+    @FXML private TableColumn<Event, String>  colDateEvent;
+    @FXML private TableColumn<Event, String>  colDateFin;
+    @FXML private TableColumn<Event, Integer> colCapacite;
+    @FXML private TableColumn<Event, Double>  colPrix;
+    @FXML private TableColumn<Event, String>  colStatut;
+    @FXML private TableColumn<Event, Void>    colActions;
 
-    // ── Toolbar ───────────────────────────────────────────────
     @FXML private TextField            searchField;
     @FXML private ComboBox<String>     filterStatut;
     @FXML private Label                countLabel;
 
-    // ── Data ──────────────────────────────────────────────────
     private final ServiceEvent serviceEvent = new ServiceEvent();
     private ObservableList<Event> allEvents = FXCollections.observableArrayList();
 
-    // ─────────────────────────────────────────────────────────
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         setupColumns();
@@ -76,7 +68,7 @@ public class EventListController implements Initializable {
                 new SimpleStringProperty(cell.getValue().getDateFin() != null
                         ? cell.getValue().getDateFin().toString() : "—"));
 
-        // Badge statut
+        // ── Badge statut — thème clair ──────────────────────
         colStatut.setCellValueFactory(new PropertyValueFactory<>("statut"));
         colStatut.setCellFactory(col -> new TableCell<>() {
             @Override
@@ -84,24 +76,30 @@ public class EventListController implements Initializable {
                 super.updateItem(statut, empty);
                 if (empty || statut == null) { setGraphic(null); setText(null); return; }
                 Label badge = new Label(statut);
-                badge.getStyleClass().clear();
-                switch (statut) {
-                    case "active"  -> badge.getStyleClass().add("badge-active");
-                    case "annule"  -> badge.getStyleClass().add("badge-expired");
-                    case "complet" -> badge.getStyleClass().add("badge-full");
-                    default        -> badge.getStyleClass().add("badge-inactive");
-                }
+                String style = switch (statut) {
+                    case "active"  -> "-fx-background-color: #dcfce7; -fx-text-fill: #16a34a;";
+                    case "annule"  -> "-fx-background-color: #fee2e2; -fx-text-fill: #dc2626;";
+                    case "complet" -> "-fx-background-color: #fef9c3; -fx-text-fill: #ca8a04;";
+                    default        -> "-fx-background-color: #f1f5f9; -fx-text-fill: #64748b;";
+                };
+                badge.setStyle(style + "-fx-font-size:10px; -fx-padding: 3 10; -fx-background-radius: 20; -fx-font-weight: 700;");
                 setGraphic(badge); setText(null);
             }
         });
 
-        // Boutons actions
+        // ── Boutons actions — thème clair ───────────────────
         colActions.setCellFactory(col -> new TableCell<>() {
             private final Button btnEdit   = new Button("✏ Modifier");
             private final Button btnDelete = new Button("🗑");
             {
-                btnEdit.setStyle("-fx-background-color: #7b9ef022; -fx-text-fill: #7b9ef0; -fx-font-size:11px; -fx-padding: 5 10; -fx-background-radius:6; -fx-border-color:#7b9ef044; -fx-border-radius:6; -fx-cursor:hand;");
-                btnDelete.setStyle("-fx-background-color: rgba(232,125,125,0.1); -fx-text-fill: #e87d7d; -fx-font-size:11px; -fx-padding: 5 8; -fx-background-radius:6; -fx-cursor:hand;");
+                btnEdit.setStyle(
+                        "-fx-background-color: #eff6ff; -fx-text-fill: #3b82f6; -fx-font-size:11px;" +
+                                "-fx-padding: 5 10; -fx-background-radius:6; -fx-border-color:#bfdbfe;" +
+                                "-fx-border-radius:6; -fx-cursor:hand;");
+                btnDelete.setStyle(
+                        "-fx-background-color: #fff5f5; -fx-text-fill: #ef4444; -fx-font-size:11px;" +
+                                "-fx-padding: 5 8; -fx-background-radius:6; -fx-border-color:#fca5a5;" +
+                                "-fx-border-radius:6; -fx-cursor:hand;");
                 btnEdit.setOnAction(e -> handleEdit(getTableView().getItems().get(getIndex()), e));
                 btnDelete.setOnAction(e -> handleDeleteRow(getTableView().getItems().get(getIndex())));
             }
@@ -116,27 +114,21 @@ public class EventListController implements Initializable {
         });
     }
 
-
     @FXML
     private void handleMap() {
         try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/event/mapevent.fxml")
-            );
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/event/mapevent.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) eventTable.getScene().getWindow();
             stage.setScene(new Scene(root, 1100, 720));
             stage.setTitle("Carte des Événements");
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        } catch (Exception e) { e.printStackTrace(); }
     }
 
     private void setupFilters() {
         if (filterStatut != null) {
             filterStatut.setItems(FXCollections.observableArrayList(
-                    "Tous", "active", "inactive", "complet", "annule"
-            ));
+                    "Tous", "active", "expire"));
             filterStatut.setValue("Tous");
             filterStatut.setOnAction(e -> applyFilter());
         }
@@ -153,7 +145,7 @@ public class EventListController implements Initializable {
     }
 
     private void applyFilter() {
-        String search = searchField != null ? searchField.getText().toLowerCase().trim() : "";
+        String search = searchField  != null ? searchField.getText().toLowerCase().trim() : "";
         String statut = filterStatut != null ? filterStatut.getValue() : "Tous";
 
         List<Event> filtered = allEvents.stream()
@@ -201,7 +193,6 @@ public class EventListController implements Initializable {
         }
     }
 
-    // ── Navigation FXML ───────────────────────────────────────
     @FXML private void handleDashboard(ActionEvent event) { navigateTo("/dashboard.fxml", event); }
     @FXML private void handleOffres(ActionEvent event)    { navigateTo("/offre/listoffre.fxml", event); }
     @FXML private void handleAdd(ActionEvent event)       { navigateTo("/event/addevent.fxml", event); }
@@ -212,9 +203,7 @@ public class EventListController implements Initializable {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(path));
             Parent root = loader.load();
             getStage(event).getScene().setRoot(root);
-        } catch (IOException e) {
-            System.err.println("Erreur navigation : " + e.getMessage());
-        }
+        } catch (IOException e) { System.err.println("Erreur navigation : " + e.getMessage()); }
     }
 
     private Stage getStage(ActionEvent event) {
@@ -223,9 +212,6 @@ public class EventListController implements Initializable {
 
     private void showAlert(String title, String msg) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle(title);
-        alert.setContentText(msg);
-        alert.showAndWait();
+        alert.setTitle(title); alert.setContentText(msg); alert.showAndWait();
     }
-
 }

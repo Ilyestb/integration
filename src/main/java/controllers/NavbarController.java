@@ -10,7 +10,6 @@ import javafx.event.ActionEvent;
 
 public class NavbarController {
 
-    // Chaque bouton doit passer l'événement pour récupérer le Stage actuel
     @FXML
     private void goToOffres(ActionEvent event) {
         loadPage("/offres.fxml", "Liste des Offres", event);
@@ -29,7 +28,7 @@ public class NavbarController {
     private void loadPage(String fxmlPath, String title, ActionEvent event) {
         try {
             Parent root = FXMLLoader.load(getClass().getResource(fxmlPath));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow(); // récupère le Stage actuel depuis le bouton
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.setTitle(title);
             stage.show();
